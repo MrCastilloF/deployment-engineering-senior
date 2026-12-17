@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deployment Engineering Senior — Tutor, Gestor y Entrenador</title>
+<meta name="description" content="App autocontenida en español para dominar Software Deployment Engineering e IA aplicada al despliegue: CI/CD, estrategias, Kubernetes, IaC, GitOps, observabilidad y práctica senior.">
+<style>
+:root{
+  --bg:#070b16; --bg2:#0b1224; --panel:#101a30; --panel2:#16233f; --line:#24355a;
+  --txt:#eaf0ff; --mut:#9fb0d0; --mut2:#7286ad;
+  --cyan:#22d3ee; --vio:#8b5cf6; --pink:#ec4899; --amber:#f59e0b; --green:#34d399; --red:#f87171; --blue:#60a5fa;
+  --grad:linear-gradient(92deg,#22d3ee,#60a5fa 45%,#8b5cf6 75%,#ec4899);
+  --r:18px; --shadow:0 18px 50px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65}
+a{color:#7dd3fc}
+::selection{background:#8b5cf6;color:#fff}
+/* ---------- layout ---------- */
+.wrap{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:310px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;background:linear-gradient(180deg,#0a1122,#0d1730 60%,#0a1122);border-right:1px solid var(--line);padding:22px 18px 90px}
+main{padding:0 34px 120px;min-width:0;
+  background:
+   radial-gradient(900px 420px at 85% -5%,rgba(139,92,246,.22),transparent 60%),
+   radial-gradient(800px 400px at -10% 10%,rgba(34,211,238,.14),transparent 60%),var(--bg)}
+/* ---------- sidebar ---------- */
+.logo{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.logo-badge{width:48px;height:48px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-size:24px;box-shadow:0 10px 26px rgba(99,102,241,.45);flex:0 0 auto}
+.logo h1{font-size:17px;margin:0;line-height:1.25}
+.logo p{margin:2px 0 0;font-size:11.5px;color:var(--mut)}
+.ringbox{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:16px 0}
+.ring{width:72px;height:72px;flex:0 0 auto;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .bgc{stroke:#1d2b4d}.ring .fgc{stroke:url(#ggrad);stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ringwrap{position:relative;width:72px;height:72px;flex:0 0 auto}
+.ringwrap b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px}
+.ringbox small{color:var(--mut);display:block;line-height:1.45}
+.ringbox strong{font-size:14px}
+.search{margin:4px 0 14px}
+.search input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#0c162b;color:var(--txt);font-size:13.5px;outline:none}
+.search input:focus{border-color:#3b82f6}
+.navlab{font-size:10.5px;letter-spacing:.14em;color:var(--mut2);text-transform:uppercase;margin:16px 4px 8px;font-weight:700}
+.navbtn{width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;background:transparent;border:1px solid transparent;color:var(--mut);padding:10px 11px;border-radius:13px;cursor:pointer;font-size:13.5px;font-family:inherit;margin-bottom:3px;transition:.18s}
+.navbtn:hover{background:#13203c;color:var(--txt)}
+.navbtn.on{background:linear-gradient(90deg,rgba(34,211,238,.16),rgba(139,92,246,.16));border-color:#2c4370;color:#fff}
+.navbtn .n{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#18294a;font-size:12px;font-weight:800;color:#93c5fd}
+.navbtn.on .n{background:var(--grad);color:#fff}
+.navbtn small{display:block;font-size:11px;color:var(--mut2)}
+.navbtn .tick{margin-left:auto;color:var(--green);font-weight:900;opacity:0}
+.navbtn.done .tick{opacity:1}
+.reset{width:100%;margin-top:14px;background:transparent;border:1px dashed #31497a;color:var(--mut);border-radius:12px;padding:9px;cursor:pointer;font-size:12.5px;font-family:inherit}
+.reset:hover{color:#fca5a5;border-color:#7f1d1d}
+/* ---------- hero ---------- */
+.hero{margin:26px 0 22px;border:1px solid #263b66;border-radius:26px;padding:34px 34px 26px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0d1832,#101f42 55%,#1b1140);box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;inset:-40% -10% auto auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.28),transparent 65%);pointer-events:none}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#67e8f9;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35);padding:6px 12px;border-radius:999px}
+.hero h2{font-size:clamp(28px,4.4vw,50px);line-height:1.12;margin:16px 0 12px;max-width:780px;position:relative;z-index:1}
+.hero h2 .gr{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:760px;margin:0 0 20px;position:relative;z-index:1;font-size:16.5px}
+.pipe{display:flex;align-items:center;gap:0;flex-wrap:wrap;position:relative;z-index:1;margin:6px 0 18px}
+.pstep{display:flex;align-items:center;gap:8px;background:#0c1830;border:1px solid #2a4170;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700}
+.pstep i{width:9px;height:9px;border-radius:50%;background:#475569;display:block}
+.pstep.run i{background:var(--amber);box-shadow:0 0 12px var(--amber);animation:pulse 1s infinite}
+.pstep.ok i{background:var(--green);box-shadow:0 0 12px var(--green)}
+.pstep.bad i{background:var(--red);box-shadow:0 0 12px var(--red)}
+@keyframes pulse{50%{transform:scale(1.5);opacity:.6}}
+.parr{color:#3d5a8f;padding:0 5px;font-weight:900}
+.herocta{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.btn{border:none;cursor:pointer;font-family:inherit;font-weight:800;border-radius:13px;padding:12px 20px;font-size:14px;transition:.18s}
+.btn-p{background:var(--grad);color:#fff;box-shadow:0 12px 28px rgba(99,102,241,.4)}
+.btn-p:hover{transform:translateY(-2px)}
+.btn-g{background:#122342;color:#bfdbfe;border:1px solid #2b4476}
+.btn-g:hover{background:#182c55}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px;position:relative;z-index:1}
+.stat{background:rgba(8,15,32,.65);border:1px solid #22355e;border-radius:16px;padding:14px}
+.stat b{font-size:22px;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:12px;color:var(--mut)}
+/* ---------- modules ---------- */
+.module{display:none;animation:fade .35s}
+.module.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.modhead{margin:8px 0 18px}
+.modhead .lvl{font-size:11px;font-weight:800;letter-spacing:.15em;color:#f0abfc;text-transform:uppercase}
+.modhead h3{font-size:clamp(24px,3vw,36px);margin:6px 0 8px;line-height:1.2}
+.modhead p{color:var(--mut);margin:0;max-width:820px}
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:16px;position:relative}
+.lesson h4{margin:0 0 4px;font-size:18.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lesson h4 .tag{font-size:10.5px;background:#1c2f55;color:#93c5fd;border-radius:999px;padding:3px 10px;letter-spacing:.06em}
+.lesson p{color:#c7d4f2;margin:8px 0}
+.lesson ul{margin:8px 0;padding-left:20px;color:#c7d4f2}
+.lesson li{margin:5px 0}
+.lesson code,.inline-code{background:#0a1428;border:1px solid #22365e;color:#7dd3fc;border-radius:7px;padding:1px 7px;font-size:.86em;font-family:Consolas,"Courier New",monospace}
+pre{background:#081022;border:1px solid #22365e;border-radius:14px;padding:16px 18px;overflow:auto;font-size:13px;color:#a5f3fc;line-height:1.55}
+pre .c{color:#64748b} pre .g{color:#86efac} pre .y{color:#fde68a}
+dfn{font-style:normal;color:#fde68a;border-bottom:1px dotted #f59e0b;cursor:help}
+.def{background:linear-gradient(90deg,rgba(245,158,11,.14),transparent);border-left:4px solid var(--amber);border-radius:10px;padding:12px 16px;margin:12px 0;color:#fdeeda}
+.src{font-size:12px;color:var(--mut2);margin-top:10px}
+.src a{color:#7dd3fc;text-decoration:none}.src a:hover{text-decoration:underline}
+.warn{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.4);border-radius:12px;padding:12px 16px;margin:12px 0;color:#fecaca}
+.okbox{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4);border-radius:12px;padding:12px 16px;margin:12px 0;color:#a7f3d0}
+.donebtn{margin-top:14px;background:#122342;border:1px solid #2b4476;color:#bfdbfe;border-radius:11px;padding:9px 15px;cursor:pointer;font-family:inherit;font-weight:700;font-size:13px}
+.donebtn.isdone{background:rgba(52,211,153,.16);border-color:#059669;color:#6ee7b7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h5{margin:0 0 6px;font-size:15.5px}
+.card p,.card li{font-size:13.5px;color:var(--mut)}
+.card ul{padding-left:18px;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0;overflow:hidden;border-radius:12px}
+th{background:#1a2b4f;text-align:left;padding:11px 13px;color:#bfdbfe;border:1px solid #263c68}
+td{padding:10px 13px;border:1px solid #1e2f52;color:#c7d4f2;vertical-align:top}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.pill{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 10px}
+.pill.g{background:rgba(52,211,153,.18);color:#6ee7b7}.pill.a{background:rgba(245,158,11,.18);color:#fcd34d}.pill.r{background:rgba(248,113,113,.18);color:#fca5a5}.pill.b{background:rgba(96,165,250,.18);color:#93c5fd}.pill.p{background:rgba(139,92,246,.2);color:#c4b5fd}
+/* flujo */
+.flow{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;margin:14px 0}
+.fnode{flex:1 1 130px;background:#0c1830;border:1px solid #2a4170;border-radius:14px;padding:13px;text-align:center}
+.fnode b{display:block;font-size:13.5px;margin-bottom:3px}
+.fnode span{font-size:11.5px;color:var(--mut)}
+.farr{display:grid;place-items:center;color:#3d5a8f;font-weight:900;padding:0 4px}
+/* quiz */
+.quiz{background:linear-gradient(180deg,#121f3d,#0e1a34);border:1px solid #2a4170;border-radius:var(--r);padding:22px 24px;margin:20px 0 16px}
+.quiz h4{margin:0 0 4px;font-size:18px}
+.quiz .q{margin:18px 0 8px;font-weight:700;color:#e0eaff}
+.opt{display:block;width:100%;text-align:left;background:#0c1830;border:1px solid #2a4170;color:#c7d4f2;border-radius:12px;padding:11px 15px;margin:7px 0;cursor:pointer;font-family:inherit;font-size:14px;transition:.15s}
+.opt:hover:not(:disabled){border-color:#60a5fa;background:#10203f}
+.opt.right{background:rgba(52,211,153,.16);border-color:#059669;color:#a7f3d0}
+.opt.wrong{background:rgba(248,113,113,.14);border-color:#dc2626;color:#fecaca}
+.opt:disabled{cursor:default;opacity:.92}
+.fb{display:none;border-radius:12px;padding:12px 16px;margin-top:10px;font-size:13.5px}
+.fb.show{display:block}
+.fb.good{background:rgba(52,211,153,.12);border:1px solid #059669;color:#a7f3d0}
+.fb.bad{background:rgba(245,158,11,.12);border:1px solid #d97706;color:#fde68a}
+/* simuladores */
+.sim{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:16px}
+.sim h4{margin:0 0 6px;font-size:18px}
+.sim p{color:var(--mut);font-size:14px}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:14px 0}
+.controls label{font-size:12px;color:var(--mut);display:block;font-weight:700;margin-bottom:5px}
+select,input[type=range]{accent-color:#8b5cf6}
+select{background:#0c1830;color:var(--txt);border:1px solid #2a4170;border-radius:11px;padding:10px 12px;font-family:inherit;font-size:13.5px}
+input[type=range]{width:220px}
+.chk{display:flex;gap:8px;align-items:center;font-size:13.5px;color:#c7d4f2;background:#0c1830;border:1px solid #2a4170;border-radius:11px;padding:9px 13px;cursor:pointer}
+.chk input{accent-color:#22d3ee;width:16px;height:16px}
+.bar-row{display:grid;grid-template-columns:74px 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:13px;font-weight:700}
+.bar-track{height:20px;background:#0a1428;border:1px solid #22365e;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;transition:width .5s}
+.fill-v1{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.fill-v2{background:var(--grad)}
+.rec{border-radius:12px;padding:13px 16px;margin-top:12px;font-size:14px}
+.rec.info{background:rgba(96,165,250,.12);border:1px solid #2563eb;color:#bfdbfe}
+.rec.ok{background:rgba(52,211,153,.12);border:1px solid #059669;color:#a7f3d0}
+.rec.warn2{background:rgba(245,158,11,.12);border:1px solid #d97706;color:#fde68a}
+.log{background:#060d1d;border:1px solid #1e2f52;border-radius:13px;padding:13px 16px;font-family:Consolas,monospace;font-size:12.5px;color:#93c5fd;min-height:64px;white-space:pre-wrap}
+.log .g{color:#34d399}.log .r{color:#f87171}.log .y{color:#fbbf24}
+/* glosario */
+.term{display:flex;justify-content:space-between;gap:16px;padding:11px 4px;border-bottom:1px solid #1a2b4f}
+.term b{color:#fde68a}
+.term span{color:var(--mut);font-size:13.5px;text-align:right}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;font-size:15px}
+details p{color:var(--mut);font-size:14px}
+.checkrow{display:flex;gap:11px;align-items:flex-start;padding:10px 12px;border:1px solid #1e2f52;border-radius:12px;margin:8px 0;background:#0c1830;cursor:pointer;font-size:14px;color:#c7d4f2}
+.checkrow input{margin-top:3px;accent-color:#34d399;width:17px;height:17px;flex:0 0 auto}
+.checkrow.done{opacity:.65;text-decoration:line-through}
+.foot{color:var(--mut2);font-size:12.5px;border-top:1px solid var(--line);padding-top:20px;margin-top:30px}
+.hidden{display:none!important}
+@media(max-width:1020px){
+ .wrap{grid-template-columns:1fr}
+ aside{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line);padding-bottom:20px}
+ aside nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}
+ .navbtn{flex:0 0 auto;width:auto;align-items:center}
+ .navbtn small,.navlab{display:none}
+ .navbtn .tick{display:none}
+ main{padding:0 16px 90px}
+ .grid2,.grid3{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .hero{padding:24px 20px}
+ input[type=range]{width:100%}
+}
+@media print{aside,.herocta,.donebtn,.quiz .opt{display:none}body{background:#fff;color:#000}.lesson,.card{border-color:#ccc}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="ggrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+</defs></svg>
+
+<div class="wrap">
+<!-- ================= SIDEBAR ================= -->
+<aside>
+  <div class="logo">
+    <div class="logo-badge">🚀</div>
+    <div><h1>Deployment<br>Engineering</h1><p>Tutor · Gestor · Entrenador Senior</p></div>
+  </div>
+  <div class="ringbox">
+    <div class="ringwrap">
+      <svg class="ring" viewBox="0 0 72 72"><circle class="bgc" cx="36" cy="36" r="30"/><circle class="fgc" id="ringFg" cx="36" cy="36" r="30"/></svg>
+      <b id="ringPct">0%</b>
+    </div>
+    <div><strong id="ringTxt">Tu ruta senior</strong><small id="ringSub">0 de 0 lecciones completadas. Tu progreso se guarda automáticamente en este navegador (localStorage).</small></div>
+  </div>
+  <div class="search"><input id="q" type="search" placeholder="🔍 Buscar un término… (canary, rollback, artefacto)"></div>
+  <nav id="nav" aria-label="Módulos del curso"></nav>
+  <button class="reset" id="resetBtn">↺ Reiniciar mi progreso</button>
+  <p style="font-size:11.5px;color:var(--mut2);line-height:1.5;margin-top:14px">Sin cuentas, sin servidor: un solo archivo HTML. Ideal para GitHub Pages o para abrir localmente.</p>
+</aside>
+
+<main>
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <span class="kicker">● De cero a Senior · Software Deployment Engineering + IA</span>
+  <h2>Del <span class="gr">“funciona en mi máquina”</span> a producción confiable, medible y reversible.</h2>
+  <p>Un entrenador completo: conceptos desde cero, el flujo end-to-end del commit a producción, estrategias reales de despliegue, Kubernetes e infraestructura como código, observabilidad, IA aplicada con criterio crítico y práctica con quizzes y simuladores. Diseñado para que pienses como un senior: <b style="color:#fff">encontrar dónde falla el flujo y resolverlo de raíz</b>.</p>
+  <div class="pipe" id="heroPipe" aria-hidden="true"></div>
+  <div class="herocta">
+    <button class="btn btn-p" data-go="m1">▶ Empezar la ruta</button>
+    <button class="btn btn-g" data-go="m4">Ir directo al simulador de estrategias</button>
+    <button class="btn btn-g" data-go="fuentes">Ver fuentes oficiales</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>9</b><span>módulos progresivos (M0–M8 + fuentes)</span></div>
+    <div class="stat"><b id="statLessons">–</b><span>lecciones con “marcar completada”</span></div>
+    <div class="stat"><b id="statQuiz">–</b><span>preguntas de práctica con retroalimentación</span></div>
+    <div class="stat"><b>0</b><span>dependencias externas · funciona offline</span></div>
+  </div>
+</header>
+
+<!-- ================= M0 ================= -->
+<section class="module" id="m0">
+  <div class="modhead"><span class="lvl">M0 · Orientación</span><h3>Tu mapa: qué es desplegar y por qué importa</h3>
+  <p>Antes de aprender herramientas, necesitas el mapa mental completo. Un ingeniero senior no memoriza comandos: entiende el flujo de entrega, sus riesgos y dónde intervenir.</p></div>
+
+  <article class="lesson" data-lesson>
+    <h4>1. ¿Qué significa “desplegar” software? <span class="tag">CONCEPTO RAÍZ</span></h4>
+    <div class="def"><b>Despliegue (deployment):</b> poner una versión del software a disposición de sus usuarios reales, en un entorno concreto, de forma controlada y reversible. <b>Entorno</b> = el lugar donde corre (tu portátil ≠ servidor de usuarios).</div>
+    <p>Imagina un restaurante: cocinar el plato (<i>construir</i>) no es servirlo (<i>desplegar</i>). Puedes cocinar perfecto y aun así servirlo frío, en el plato equivocado o a la mesa equivocada. El despliegue es todo lo que ocurre entre “el código está listo” y “el usuario lo usa sin fricción”.</p>
+    <ul>
+      <li><b>Despliegue ≠ publicar un archivo.</b> Incluye configuración, datos, permisos, red, monitoreo y reversión si algo sale mal.</li>
+      <li><b>Un “release” (liberación)</b> es una versión identificable y lista para usuarios; debería poder reconstruirse y revertirse.</li>
+      <li><b>Rollback (reversión):</b> volver a la versión anterior conocida y estable cuando algo falla. Si no puedes revertir rápido, desplegar da miedo → despliegas poco → acumulas riesgo.</li>
+    </ul>
+    <p class="src">Fuentes: AWS, <a href="https://docs.aws.amazon.com/whitepapers/latest/practicing-continuous-integration-continuous-delivery/welcome.html" target="_blank" rel="noopener">Practicing Continuous Integration and Continuous Delivery on AWS</a> · Martin Fowler, <a href="https://martinfowler.com/articles/continuousDelivery.html" target="_blank" rel="noopener">Continuous Delivery</a>.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>2. El flujo de entrega end-to-end (el mapa que usarás todo el curso)</h4>
+    <div class="flow">
+      <div class="fnode"><b>1 · Commit</b><span>guardas cambios en Git</span></div><div class="farr">→</div>
+      <div class="fnode"><b>2 · CI</b><span>build + pruebas automáticas</span></div><div class="farr">→</div>
+      <div class="fnode"><b>3 · Artefacto</b><span>paquete inmutable versionado</span></div><div class="farr">→</div>
+      <div class="fnode"><b>4 · Entornos</b><span>staging / preproducción</span></div><div class="farr">→</div>
+      <div class="fnode"><b>5 · Despliegue</b><span>estrategia: canary, blue-green…</span></div><div class="farr">→</div>
+      <div class="fnode"><b>6 · Observación</b><span>métricas, logs, alertas</span></div><div class="farr">→</div>
+      <div class="fnode"><b>7 · ¿OK?</b><span>promover o rollback</span></div>
+    </div>
+    <p>Cada flecha es un punto donde un senior busca fallos: <i>¿el build es reproducible? ¿el artefacto que probé es el mismo que despliego? ¿cómo sé que en producción va bien? ¿cómo vuelvo atrás?</i> Si dominas estas preguntas, dominas el rol.</p>
+    <div class="okbox"><b>Perfil senior = visión de sistema.</b> No basta “saber Kubernetes”. Debes conectar código → pipeline → infraestructura → datos → usuarios → negocio, y decidir con evidencia (métricas y SLOs), no con corazonadas.</div>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>3. Cómo usar esta app (tu plan de estudio)</h4>
+    <div class="grid3">
+      <div class="card"><h5>📚 Aprende en orden</h5><p>M0→M8 es progresivo: fundamentos → CI → CD → estrategias → plataforma → observabilidad → IA → visión senior. No saltes a herramientas sin el mapa.</p></div>
+      <div class="card"><h5>🧪 Practica y simula</h5><p>Resuelve cada quiz antes de marcar la lección. Juega con el simulador de pipeline y el de canary: ahí se forja el criterio.</p></div>
+      <div class="card"><h5>🏆 Cierra con el caso senior</h5><p>El M8 integra todo en un incidente realista paso a paso, con checklist de producción descargable en tu mente (y en la página).</p></div>
+    </div>
+    <p style="margin-top:12px">⏱ <b>Ritmo sugerido:</b> 1 módulo por sesión (30–60 min). Marca cada lección al terminarla: la barra lateral y el anillo de progreso se actualizan y se guardan en <code>localStorage</code>.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <div class="quiz" data-quiz>
+    <h4>🧠 Quiz M0 — Comprueba tu mapa mental</h4>
+    <p style="color:var(--mut);margin:0;font-size:13.5px">Elige una opción por pregunta. Recibes retroalimentación inmediata.</p>
+    <div class="q">1. ¿Qué incluye un despliegue profesional, más allá de “subir el archivo”?</div>
+    <button class="opt" data-ok="0">Solo copiar el ejecutable al servidor</button>
+    <button class="opt" data-ok="1">Configuración, datos, permisos, monitoreo y reversión controlada</button>
+    <button class="opt" data-ok="0">Enviar un correo avisando que ya está</button>
+    <div class="fb"></div>
+    <div class="q">2. Si no existe un rollback rápido y probado, ¿qué consecuencia práctica aparece?</div>
+    <button class="opt" data-ok="0">Ninguna: se despliega igual de seguido</button>
+    <button class="opt" data-ok="0">La app corre más rápido</button>
+    <button class="opt" data-ok="1">Miedo a desplegar → despliegues grandes e infrequentes → más riesgo acumulado</button>
+    <div class="fb"></div>
+    <div class="q">3. ¿Cuál es la mentalidad senior frente a un fallo de despliegue?</div>
+    <button class="opt" data-ok="1">Localizar en qué etapa del flujo falló y corregir la causa raíz del sistema</button>
+    <button class="opt" data-ok="0">Reintentar hasta que “pase” sin investigar</button>
+    <button class="opt" data-ok="0">Culpar al último que tocó el código</button>
+    <div class="fb"></div>
+  </div>
+</section>
+
+<!-- ================= M1 ================= -->
+<section class="module" id="m1">
+  <div class="modhead"><span class="lvl">M1 · Nivel principiante → base sólida</span><h3>Fundamentos: el vocabulario exacto del despliegue</h3>
+  <p>Cada término se explica la primera vez que aparece. Este módulo es tu diccionario operativo.</p></div>
+
+  <article class="lesson" data-lesson>
+    <h4>1. Código, repositorio, commit y rama</h4>
+    <p><dfn title="Conjunto de instrucciones que le dicen a la computadora qué hacer">Código</dfn> es texto. Lo guardamos en un <dfn>repositorio</dfn> (carpeta con historial) gestionado por <b>Git</b>, un sistema de control de versiones: registra cada cambio con autor, fecha y mensaje.</p>
+    <ul>
+      <li><b>Commit</b> = una foto guardada del proyecto en un instante, con un mensaje (“corrige el cálculo del IVA”).</li>
+      <li><b>Rama (branch)</b> = una línea paralela de trabajo. Ej.: <code>main</code> (estable) y <code>feature/nueva-busqueda</code> (en desarrollo).</li>
+      <li><b>Pull Request (PR)</b> = propuesta de unir una rama a otra, con revisión humana antes de fusionar (<i>merge</i>).</li>
+      <li><b>Tag / versión:</b> etiqueta como <code>v1.4.2</code> sobre un commit concreto. El <b>versionado semántico (SemVer)</b> usa <code>MAYOR.MENOR.PARCHE</code>: los cambios incompatibles suben MAYOR; funciones nuevas compatibles suben MENOR; correcciones suben PARCHE.</li>
+    </ul>
+    <p class="src">Fuentes: <a href="https://git-scm.com/doc" target="_blank" rel="noopener">Documentación de Git</a> · <a href="https://semver.org/lang/es/" target="_blank" rel="noopener">SemVer.org (especificación)</a>.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>2. Entornos, artefacto y configuración</h4>
+    <div class="def"><b>Entorno (environment):</b> un sistema completo donde corre tu app con su configuración: <b>desarrollo</b> (local), <b>pruebas/QA</b>, <b>staging/preproducción</b> (gemelo de producción) y <b>producción</b> (usuarios reales).</div>
+    <ul>
+      <li><b>Artefacto (artifact):</b> el paquete resultante de construir el código: un ejecutable, una imagen de contenedor, un <code>.zip</code>… Debe ser <b>inmutable</b>: mismo artefacto en staging y en producción; nunca “reconstruir distinto” al final.</li>
+      <li><b>Configuración:</b> valores que cambian por entorno (URL de la base de datos, claves API). Buena práctica (12-Factor): <b>configuración por variables de entorno</b>, nunca escrita en el código ni en Git. <span class="src">(<a href="https://12factor.net/es/" target="_blank" rel="noopener">12factor.net — metodología “The Twelve-Factor App”</a>)</span></li>
+      <li><b>Secretos:</b> contraseñas y claves. Se guardan en un gestor de secretos (variables del pipeline, Vault, Secret Manager…), jamás en el repositorio.</li>
+    </ul>
+    <div class="warn"><b>Error clásico de principiante:</b> “en mi máquina funciona”. Casi siempre es diferencia de entorno: versión distinta, variable ausente, datos distintos. La cura es automatizar y hacer entornos reproducibles (ver M5: contenedores e IaC).</div>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>3. Release, despliegue y rollback: el ciclo de vida</h4>
+    <ul>
+      <li><b>Build (construcción):</b> transformar código en artefacto ejecutable (compilar, empaquetar, crear la imagen).</li>
+      <li><b>Release:</b> decisión de que un artefacto concreto pasa a usuarios, con versión y notas de cambios (<i>changelog</i>).</li>
+      <li><b>Despliegue:</b> instalar/activar ese release en un entorno según una estrategia (M4).</li>
+      <li><b>Rollback:</b> reactivar la versión anterior. Debe estar <b>ensayado</b>, no improvisado.</li>
+      <li><b>Compatibilidad de datos:</b> si el cambio modifica la base de datos, el rollback de código no basta. Senior tip: migraciones <b>hacia adelante y hacia atrás compatibles</b> (<i>expand-contract</i>: primero crea lo nuevo, luego migra, al final retira lo viejo).</li>
+    </ul>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>4. Glosario rápido (úsalo con el buscador de la izquierda)</h4>
+    <div id="gloss"></div>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <div class="quiz" data-quiz>
+    <h4>🧠 Quiz M1</h4>
+    <div class="q">1. Según SemVer, pasar de <code>2.3.1</code> a <code>3.0.0</code> indica…</div>
+    <button class="opt" data-ok="0">Una corrección menor de un error tipográfico</button>
+    <button class="opt" data-ok="1">Un cambio incompatible con versiones anteriores</button>
+    <button class="opt" data-ok="0">Solo cambió el color del logo</button>
+    <div class="fb"></div>
+    <div class="q">2. ¿Por qué el mismo artefacto debe pasar por staging y luego a producción sin reconstruirlo?</div>
+    <button class="opt" data-ok="1">Para que lo probado sea exactamente lo que se despliega; reconstruir introduce diferencias no probadas</button>
+    <button class="opt" data-ok="0">Para ahorrar papel</button>
+    <button class="opt" data-ok="0">Porque Git lo exige</button>
+    <div class="fb"></div>
+    <div class="q">3. ¿Dónde deben vivir las contraseñas de la base de datos?</div>
+    <button class="opt" data-ok="0">Comentadas en el código, con un aviso de “no compartir”</button>
+    <button class="opt" data-ok="0">En un archivo <code>claves.txt</code> subido al repo</button>
+    <button class="opt" data-ok="1">En un gestor de secretos / variables de entorno del pipeline, fuera del código</button>
+    <div class="fb"></div>
+  </div>
+</section>
+
+<!-- ================= M2 ================= -->
+<section class="module" id="m2">
+  <div class="modhead"><span class="lvl">M2 · Automatización</span><h3>CI — Integración Continua: detectar errores en minutos, no en producción</h3>
+  <p>CI automatiza la verificación de cada cambio. Es tu primera red de seguridad y la base de todo lo demás.</p></div>
+
+  <article class="lesson" data-lesson>
+    <h4>1. ¿Qué es CI exactamente?</h4>
+    <div class="def"><b>Integración Continua (CI):</b> cada vez que alguien sube código, un sistema automático lo <b>construye y lo somete a pruebas</b>. Si algo falla, el equipo se entera en minutos —no semanas después— y el cambio no avanza.</div>
+    <p>AWS lo resume así: la IC permite “cambios rápidos de software manteniendo estabilidad y seguridad”, integrando el código con frecuencia para detectar errores pronto. <span class="src">Fuente: <a href="https://docs.aws.amazon.com/whitepapers/latest/practicing-continuous-integration-continuous-delivery/welcome.html" target="_blank" rel="noopener">AWS Whitepaper CI/CD</a></span></p>
+    <ul>
+      <li>El pipeline de CI típico: <code>checkout → instala dependencias → build → tests unitarios → tests de integración → análisis estático → empaqueta artefacto</code>.</li>
+      <li><b>Pruebas unitarias:</b> piezas pequeñas aisladas. <b>De integración:</b> varias piezas juntas (API + base de datos). <b>End-to-end (E2E):</b> flujo completo como usuario. Más abajo en la <i>pirámide de pruebas</i>: muchas unitarias, menos E2E (lentas y frágiles).</li>
+      <li><b>Quality gate (puerta de calidad):</b> regla automática: si fallan tests o baja la cobertura/calidad, el pipeline se detiene.</li>
+    </ul>
+    <p class="src">Fuentes: <a href="https://docs.github.com/en/actions/about-github-actions/understanding-github-actions" target="_blank" rel="noopener">GitHub Actions — Understanding GitHub Actions</a> · <a href="https://martinfowler.com/articles/practical-test-pyramid.html" target="_blank" rel="noopener">Fowler — The Practical Test Pyramid</a>.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>2. Anatomía de un pipeline (ejemplo didáctico en GitHub Actions)</h4>
+    <p>Un <b>workflow</b> es un archivo YAML que dice <i>cuándo</i> correr (<code>on: push</code>), <i>dónde</i> (<code>runs-on</code>) y <i>qué pasos</i> (<code>steps</code>). Este es un ejemplo <b>ilustrativo</b> simplificado — adáptalo a tu lenguaje real:</p>
+<pre><span class="c"># .github/workflows/ci.yml  (ejemplo didáctico)</span>
+<span class="g">name:</span> CI
+<span class="g">on:</span> [push, pull_request]        <span class="c"># disparadores</span>
+<span class="g">jobs:</span>
+  <span class="y">build-test:</span>
+    <span class="g">runs-on:</span> ubuntu-latest
+    <span class="g">steps:</span>
+      - <span class="g">uses:</span> actions/checkout@v4  <span class="c"># baja el código</span>
+      - <span class="g">run:</span> npm ci                 <span class="c"># instala lo fijado en lockfile</span>
+      - <span class="g">run:</span> npm test               <span class="c"># tests → si fallan, TODO se detiene</span>
+      - <span class="g">run:</span> npm run build          <span class="c"># crea el artefacto</span></pre>
+    <ul>
+      <li><b>Determinismo:</b> instala versiones fijadas (<code>npm ci</code> / lockfiles), no “la última que haya”. Misma entrada → misma salida.</li>
+      <li><b>Caché de dependencias:</b> acelera descargas repetidas; ojo: una caché corrupta puede falsear resultados, por eso se versiona.</li>
+      <li><b>Matrices:</b> probar en varias versiones de lenguaje/SO a la vez para detectar incompatibilidades.</li>
+    </ul>
+    <p class="src">Fuente: <a href="https://docs.github.com/en/actions/writing-workflows/quickstart" target="_blank" rel="noopener">GitHub Docs — Quickstart for GitHub Actions</a>. La sintaxis exacta varía por proveedor (GitLab CI, Jenkins, Azure Pipelines…), el modelo mental es el mismo.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <div class="sim">
+    <h4>🎮 Simulador 1 — El pipeline CI/CD en acción</h4>
+    <p>Elige un escenario y ejecuta. Observa en qué etapa se detecta cada problema — la esencia senior es <b>dónde</b> se atrapa el error: cuanto antes, más barato.</p>
+    <div class="controls">
+      <div><label for="scen">Escenario</label>
+        <select id="scen">
+          <option value="ok">✅ Todo correcto</option>
+          <option value="test">🧪 Test unitario roto</option>
+          <option value="build">🔨 Error de compilación/build</option>
+          <option value="staging">🐛 Fallo solo aparece en staging (config.)</option>
+          <option value="prod">💥 Fallo solo visible en producción (canary)</option>
+        </select></div>
+      <div><label for="stratSim">Estrategia de despliegue</label>
+        <select id="stratSim"><option value="canary">Canary 5% → 100%</option><option value="bluegreen">Blue-Green</option><option value="rolling">Rolling</option><option value="recreate">Recreate (con parada)</option></select></div>
+      <div><label>Protecciones</label><label class="chk"><input type="checkbox" id="autoRb" checked> Rollback automático si hay errores</label></div>
+      <button class="btn btn-p" id="runPipe">▶ Ejecutar pipeline</button>
+    </div>
+    <div class="pipe" id="simPipe" style="margin-top:6px"></div>
+    <div class="log" id="simLog">Pulsa “Ejecutar pipeline” para ver el registro paso a paso…</div>
+    <div class="rec info" id="simRec">💡 Pistas: con “Test unitario roto” el coste es mínimo (ni se creó artefacto). Con un fallo de producción y <b>Recreate</b>, el daño es total antes de recuperarte; con <b>Canary</b> solo sufre el 5% inicial — y el rollback automático lo contiene. Esa diferencia es exactamente lo que cobra un senior.</div>
+  </div>
+
+  <article class="lesson" data-lesson>
+    <h4>3. Fallos habituales de CI (y cómo un senior los ataca)</h4>
+    <div class="grid2">
+      <div class="card"><h5>Tests lentos / pipeline de 40 min</h5><p>Paraleliza (matrices/sharding), cachea dependencias, mueve E2E pesados a otra etapa nocturna. Un pipeline lento destruye el hábito de integrar seguido.</p></div>
+      <div class="card"><h5>Tests “flaky” (a veces pasan, a veces no)</h5><p>Casi siempre: dependencia de tiempo, orden, red o datos compartidos. Se aíslan, se corrigen las causas y se marcan temporalmente — nunca se ignora un flaky en silencio.</p></div>
+      <div class="card"><h5>“Funciona local, falla en CI”</h5><p>Diferencia de entorno: misma cura que en M1 — fijar versiones, contenedores y scripts únicos (<i>un solo comando</i> para construir igual en local y en CI).</p></div>
+      <div class="card"><h5>Sin quality gates</h5><p>Tests que “corren” pero nadie detiene el despliegue si fallan = decoración. La puerta debe ser <b>bloqueante</b> por defecto.</p></div>
+    </div>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <div class="quiz" data-quiz>
+    <h4>🧠 Quiz M2</h4>
+    <div class="q">1. La mayor ventaja económica de CI es que…</div>
+    <button class="opt" data-ok="0">El código se ve más bonito</button>
+    <button class="opt" data-ok="1">Los errores se detectan en minutos, cuando corregirlos es barato</button>
+    <button class="opt" data-ok="0">Se puede prescindir de revisar el código</button>
+    <div class="fb"></div>
+    <div class="q">2. Un test “flaky” suele deberse a…</div>
+    <button class="opt" data-ok="0">Falta de suerte del servidor</button>
+    <button class="opt" data-ok="0">Que los tests sean obligatorios</button>
+    <button class="opt" data-ok="1">Dependencias no controladas: tiempo, orden de ejecución, red o estado compartido</button>
+    <div class="fb"></div>
+    <div class="q">3. ¿Qué ocurre si un test falla en CI?</div>
+    <button class="opt" data-ok="1">El pipeline se detiene y el cambio no avanza (quality gate bloqueante)</button>
+    <button class="opt" data-ok="0">Se despliega igual, pero con una advertencia</button>
+    <button class="opt" data-ok="0">Nada: los tests son solo informativos</button>
+    <div class="fb"></div>
+  </div>
+</section>
+
+<!-- ================= M3 ================= -->
+<section class="module" id="m3">
+  <div class="modhead"><span class="lvl">M3 · Entrega continua</span><h3>CD — Continuous Delivery vs. Continuous Deployment</h3>
+  <p>La diferencia entre estas dos palabras define quién aprueba un despliegue… y cuánto riesgo asumes.</p></div>
+
+  <article class="lesson" data-lesson>
+    <h4>1. Delivery ≠ Deployment (no son lo mismo)</h4>
+    <div class="grid2">
+      <div class="card" style="border-color:#2563eb"><h5>🛵 Continuous Delivery (entrega continua)</h5><p>El software está <b>siempre listo para salir</b>: probado, empaquetado y en un botón. Un humano (o una regla de negocio) aprueba el paso a producción. <b>La aprobación es manual; todo lo demás, automático.</b></p></div>
+      <div class="card" style="border-color:#7c3aed"><h5>🚀 Continuous Deployment (despliegue continuo)</h5><p>Si pasa todas las pruebas, <b>se despliega automáticamente</b> a producción sin intervención humana. Exige confianza alta en tests, monitoreo y rollback automático.</p></div>
+    </div>
+    <p style="margin-top:12px">Ambos comparten la misma tubería; cambia el último tramo. AWS lo formula igual: en <i>delivery</i> la aprobación es manual; en <i>deployment</i> es totalmente automática. <span class="src">Fuente: <a href="https://docs.aws.amazon.com/whitepapers/latest/practicing-continuous-integration-continuous-delivery/welcome.html" target="_blank" rel="noopener">AWS — CI/CD Whitepaper</a></span></p>
+    <div class="def"><b>Regla senior:</b> empieza en <i>Delivery</i> con aprobaciones explícitas. Pasa a <i>Deployment</i> solo cuando tengas: tests confiables, observabilidad con alertas útiles, rollback ensayado y límites automáticos (canary con análisis). Automatizar sin red de seguridad es acelerar hacia el abismo.</div>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>2. Entornos y promoción: el embudo de confianza</h4>
+    <div class="flow">
+      <div class="fnode"><b>Dev</b><span>desarrollo local</span></div><div class="farr">→</div>
+      <div class="fnode"><b>CI</b><span>build + tests</span></div><div class="farr">→</div>
+      <div class="fnode"><b>Staging</b><span>réplica de prod., datos de prueba</span></div><div class="farr">→</div>
+      <div class="fnode"><b>Pre-prod / UAT</b><span>aceptación de negocio</span></div><div class="farr">→</div>
+      <div class="fnode"><b>Producción</b><span>usuarios reales</span></div>
+    </div>
+    <ul>
+      <li><b>Promoción (promotion):</b> mover el <i>mismo artefacto</i> de un entorno al siguiente cambiando solo la configuración.</li>
+      <li><b>Paridad staging↔prod:</b> cuanto más se parecen (infraestructura, versiones, datos sintéticos), menos sorpresas. La IaC (M5) existe para lograr esto.</li>
+      <li><b>Aprobaciones:</b> en entornos críticos se exige revisión (idealmente de quien no hizo el cambio) y registro de quién aprobó qué.</li>
+      <li><b>Ventanas de despliegue:</b> muchas organizaciones evitan viernes tarde o picos de tráfico; un senior conoce el calendario de riesgo de su negocio.</li>
+    </ul>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>3. Configuración y secretos en CD (12-Factor en la práctica)</h4>
+    <ul>
+      <li>Un solo artefacto, <b>muchas configuraciones</b>: la config entra por variables de entorno en tiempo de despliegue.</li>
+      <li>Secretos por entorno y con <b>mínimo privilegio</b>: staging no debe poder tocar producción.</li>
+      <li><b>Trazabilidad:</b> cada despliegue registra commit → artefacto → entorno → aprobador → resultado. Sin esto, un incidente se convierte en arqueología.</li>
+      <li>Separar <b>despliegue de código</b> y <b>lanzamiento de funcionalidad</b> con <i>feature flags</i> (M4): despliegas seguido, activas con control.</li>
+    </ul>
+    <p class="src">Fuentes: <a href="https://12factor.net/es/" target="_blank" rel="noopener">12factor.net</a> · <a href="https://martinfowler.com/bliki/FeatureFlag.html" target="_blank" rel="noopener">Fowler — FeatureFlag</a>.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <div class="quiz" data-quiz>
+    <h4>🧠 Quiz M3</h4>
+    <div class="q">1. En Continuous <i>Delivery</i>, lo manual es…</div>
+    <button class="opt" data-ok="1">La aprobación final antes de producción</button>
+    <button class="opt" data-ok="0">Ejecutar los tests a mano</button>
+    <button class="opt" data-ok="0">Construir el artefacto a mano</button>
+    <div class="fb"></div>
+    <div class="q">2. ¿Cuándo es responsable pasar a Continuous <i>Deployment</i> totalmente automático?</div>
+    <button class="opt" data-ok="0">En cuanto el pipeline “a veces” pasa</button>
+    <button class="opt" data-ok="1">Con tests confiables, monitoreo útil, rollback ensayado y límites automáticos probados</button>
+    <button class="opt" data-ok="0">Cuando el equipo está cansado de aprobar</button>
+    <div class="fb"></div>
+    <div class="q">3. ¿Qué se promueve entre staging y producción?</div>
+    <button class="opt" data-ok="0">Un artefacto recién reconstruido con los últimos cambios</button>
+    <button class="opt" data-ok="1">El mismo artefacto probado, cambiando solo la configuración del entorno</button>
+    <button class="opt" data-ok="0">La base de datos completa de staging</button>
+    <div class="fb"></div>
+  </div>
+</section>
+
+<!-- ================= M4 ================= -->
+<section class="module" id="m4">
+  <div class="modhead"><span class="lvl">M4 · Estrategias</span><h3>Estrategias de despliegue: cómo arriesgar poco y aprender rápido</h3>
+  <p>La estrategia decide qué porción de usuarios sufre si la versión nueva está mal — y cuánto tardas en volver atrás.</p></div>
+
+  <article class="lesson" data-lesson>
+    <h4>1. Rolling, Recreate, Blue-Green, Canary, Shadow y Feature Flags</h4>
+    <table>
+      <tr><th>Estrategia</th><th>Cómo funciona</th><th>Ventaja clave</th><th>Riesgo / coste</th><th>Úsala cuando…</th></tr>
+      <tr><td><b>Rolling</b> (rodante)</td><td>Reemplaza instancias viejas por nuevas una a una, sin parada.</td><td>Sin downtime; eficiente en recursos. Es el <i>default</i> de Kubernetes.</td><td>Conviven dos versiones: exige compatibilidad de datos/API entre ellas.</td><td>Servicios estándar con buena compatibilidad hacia atrás.</td></tr>
+      <tr><td><b>Recreate</b></td><td>Apaga todo y levanta la versión nueva.</td><td>Simple; útil en desarrollo/pruebas.</td><td><span class="pill r">Downtime total</span> durante el cambio.</td><td>Entornos desechables, jobs internos, nunca en producción crítica.</td></tr>
+      <tr><td><b>Blue-Green</b></td><td>Dos entornos completos: <i>blue</i> (actual) y <i>green</i> (nuevo). Se cambia el tráfico de golpe; si falla, se vuelve al instante.</td><td>Rollback casi instantáneo; verificación completa antes del corte.</td><td>Duplica infraestructura; la migración de datos debe funcionar en ambas versiones.</td><td>Releases importantes, sistemas que exigen reversión inmediata.</td></tr>
+      <tr><td><b>Canary</b></td><td>Un <i>porcentaje pequeño</i> (1–5%) recibe la versión nueva; se observa y se sube gradualmente.</td><td>Exposición mínima al error; datos reales de producción.</td><td>Necesitas monitoreo fino para comparar canary vs. estable.</td><td>La mayoría de servicios web/API en producción.</td></tr>
+      <tr><td><b>Shadow</b></td><td>Se envía copia del tráfico real a la versión nueva, pero el usuario ve la estable. Se comparan respuestas.</td><td>Cero riesgo para el usuario; detecta diferencias antes de exponer.</td><td>Coste doble; vigilar efectos secundarios (escrituras).</td><td>Cambios arriesgados de lógica/algoritmos.</td></tr>
+      <tr><td><b>Feature Flags</b></td><td>Interruptores en el código que activan funciones por usuario/porcentaje sin redesplegar.</td><td>Despliegue ≠ lanzamiento: activas, mides y apagas al instante.</td><td>Deuda si no se limpian los flags viejos.</td><td>Experimentos A/B, lanzamientos graduales, “kill switches”.</td></tr>
+    </table>
+    <p class="src">Fuentes: <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" target="_blank" rel="noopener">Kubernetes — Deployments (rolling update)</a> · <a href="https://cloud.google.com/architecture/deployment-strategies" target="_blank" rel="noopener">Google Cloud — Deployment strategies</a> · <a href="https://martinfowler.com/bliki/FeatureFlag.html" target="_blank" rel="noopener">Fowler — FeatureFlag</a>.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <div class="sim">
+    <h4>🎮 Simulador 2 — Canary: ¿cuánto expones antes de saber?</h4>
+    <p>Mueve el porcentaje de tráfico a la versión nueva (v2) y observa la exposición. Un senior elige el paso según la confianza: 1% → 5% → 25% → 50% → 100%, vigilando errores y latencia en cada paso.</p>
+    <div class="controls">
+      <div style="flex:1;min-width:240px"><label>Tráfico a v2 (nueva): <b id="canVal" style="color:#f0abfc">5%</b></label>
+      <input type="range" id="canary" min="0" max="100" value="5" step="1"></div>
+      <div><label for="canErr">Tasa de error supuesta en v2</label>
+        <select id="canErr"><option value="0">Igual que v1 (0% extra)</option><option value="2" selected>+2% de errores</option><option value="8">+8% de errores (grave)</option></select></div>
+    </div>
+    <div class="bar-row"><span>🔵 v1 estable</span><div class="bar-track"><div class="bar-fill fill-v1" id="barV1" style="width:95%"></div></div><span id="pctV1">95%</span></div>
+    <div class="bar-row"><span>🆕 v2 nueva</span><div class="bar-track"><div class="bar-fill fill-v2" id="barV2" style="width:5%"></div></div><span id="pctV2">5%</span></div>
+    <div class="rec info" id="canRec"></div>
+    <p style="font-size:12.5px;margin-top:10px">💡 La comparación clave en canary no es “¿hay errores?” sino <b>“¿v2 tiene significativamente más errores/latencia que v1 al mismo tiempo?”</b> — por eso se despliegan a la par y se comparan. Herramientas como Flagger/Argo Rollouts automatizan esa comparación con métricas (M5/M7).</p>
+  </div>
+
+  <article class="lesson" data-lesson>
+    <h4>2. Cómo elegir (árbol de decisión senior)</h4>
+    <ul>
+      <li>¿Puedes tolerar <b>dos versiones conviviendo</b> (datos/API compatibles)? Si no → Blue-Green o primero haz el código compatible (expand-contract).</li>
+      <li>¿Necesitas <b>rollback en segundos</b>? → Blue-Green o canary con rollback automático.</li>
+      <li>¿El cambio es de <b>lógica de negocio riesgosa</b> sin impacto visible? → Shadow primero, luego canary.</li>
+      <li>¿Solo quieres <b>activar/apagar una función</b>? → Feature flag; no redespliegues.</li>
+      <li>¿Presupuesto de infra ajustado y servicio estándar? → Rolling bien configurado (máx. no disponibles / máx. extra), el habitual en Kubernetes.</li>
+    </ul>
+    <div class="warn"><b>Anti-patrón:</b> “big bang” el viernes con Recreate en producción. El 100% de usuarios de golpe + reversión lenta = incidente garantizado tarde o temprano.</div>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <div class="quiz" data-quiz>
+    <h4>🧠 Quiz M4</h4>
+    <div class="q">1. En Blue-Green, el rollback consiste en…</div>
+    <button class="opt" data-ok="0">Reconstruir la versión anterior desde cero</button>
+    <button class="opt" data-ok="1">Devolver el tráfico al entorno anterior (blue), que sigue intacto</button>
+    <button class="opt" data-ok="0">Apagar producción unas horas</button>
+    <div class="fb"></div>
+    <div class="q">2. La idea central del canary es…</div>
+    <button class="opt" data-ok="1">Exponer primero a una fracción pequeña y comparar métricas antes de avanzar</button>
+    <button class="opt" data-ok="0">Desplegar en un servidor llamado “canary” aparte</button>
+    <button class="opt" data-ok="0">Evitar todo monitoreo para ir más rápido</button>
+    <div class="fb"></div>
+    <div class="q">3. Feature flags permiten…</div>
+    <button class="opt" data-ok="0">Evitar escribir tests</button>
+    <button class="opt" data-ok="0">Borrar la base de datos sin riesgo</button>
+    <button class="opt" data-ok="1">Separar “desplegar código” de “activar la funcionalidad”, con apagado instantáneo</button>
+    <div class="fb"></div>
+    <div class="q">4. Rolling update exige especialmente…</div>
+    <button class="opt" data-ok="1">Que v1 y v2 convivan sin romperse (compatibilidad de API y datos)</button>
+    <button class="opt" data-ok="0">Duplicar toda la infraestructura siempre</button>
+    <button class="opt" data-ok="0">Apagar el servicio cada noche</button>
+    <div class="fb"></div>
+  </div>
+</section>
+
+<!-- ================= M5 ================= -->
+<section class="module" id="m5">
+  <div class="modhead"><span class="lvl">M5 · Plataforma</span><h3>Integraciones reales: Git, contenedores, Kubernetes, IaC y GitOps</h3>
+  <p>El “quién es quién” del ecosistema. No necesitas dominar cada herramienta hoy; necesitas saber qué problema resuelve cada pieza.</p></div>
+
+  <article class="lesson" data-lesson>
+    <h4>1. Contenedores (Docker): “empaqueta tu entorno”</h4>
+    <p>Un <dfn>contenedor</dfn> es tu aplicación + todo lo que necesita (librerías, configuración base) en un paquete que corre igual en cualquier máquina. Lo creas desde un <b>Dockerfile</b> (receta de texto) y obtienes una <b>imagen</b>; al correrla, un <b>contenedor</b>.</p>
+    <ul>
+      <li>Resuelve “en mi máquina funciona”: el entorno viaja con la app.</li>
+      <li>Las imágenes se guardan en un <b>registro</b> (Docker Hub, GHCR, ECR…) con etiquetas por versión (<code>miapp:1.4.2</code>); <b>jamás</b> despliegues “latest” a producción sin control: usa versiones inmutables.</li>
+      <li>Buenas prácticas: imágenes pequeñas (base mínima), un proceso por contenedor, usuario no-root, escaneo de vulnerabilidades en CI.</li>
+    </ul>
+    <p class="src">Fuente: <a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener">Docker Docs — Get started</a>.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>2. Kubernetes: el orquestador que opera tus contenedores</h4>
+    <p><dfn>Kubernetes (K8s)</dfn> es un sistema que <b>opera</b> contenedores en muchos servidores: levanta réplicas, las reinicia si caen, reparte tráfico y actualiza versiones gradualmente. Conceptos mínimos:</p>
+    <ul>
+      <li><b>Pod:</b> la unidad mínima que corre (uno o más contenedores).</li>
+      <li><b>Deployment:</b> declara “quiero 3 réplicas de esta imagen” y aplica <b>rolling updates</b> automáticos con parámetros <code>maxSurge</code> (cuántos extra crear) y <code>maxUnavailable</code> (cuántos pueden faltar).</li>
+      <li><b>Service / Ingress:</b> la puerta de entrada estable para llegar a los pods, que tienen IP cambiante.</li>
+      <li><b>Probes (sondas):</b> <i>liveness</i> (“sigue vivo; si no, reinícialo”) y <i>readiness</i> (“listo para tráfico; si no, no le envíes usuarios”). Mal configuradas = caídas en cadena.</li>
+      <li><b>ConfigMaps / Secrets:</b> configuración y secretos separados de la imagen.</li>
+    </ul>
+<pre><span class="c"># Deployment mínimo ilustrativo (Kubernetes)</span>
+<span class="g">apiVersion:</span> apps/v1
+<span class="g">kind:</span> Deployment
+<span class="g">spec:</span>
+  <span class="g">replicas:</span> 3
+  <span class="g">strategy:</span>
+    <span class="g">type:</span> RollingUpdate
+    <span class="g">maxSurge:</span> 1          <span class="c"># crea 1 pod nuevo extra a la vez</span>
+    <span class="g">maxUnavailable:</span> 0    <span class="c"># nunca por debajo de 3 disponibles</span></pre>
+    <p class="src">Fuentes: <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" target="_blank" rel="noopener">K8s — Deployment</a> · <a href="https://kubernetes.io/docs/tasks/run-application/update-deployment-rolling/" target="_blank" rel="noopener">K8s — Update a Deployment without downtime</a> · <a href="https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/" target="_blank" rel="noopener">K8s — Probes</a>.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>3. Infraestructura como Código (IaC) y GitOps</h4>
+    <ul>
+      <li><b>IaC:</b> definir servidores, redes y bases de datos en archivos versionados en Git, en vez de clics manuales. Herramienta emblemática: <b>Terraform</b> (HashiCorp): escribes el estado deseado y él crea/actualiza lo necesario. Beneficio senior: infraestructura <b>repetible, revisable y auditable</b> — un PR puede cambiar la red con la misma revisión que el código.</li>
+      <li><b>GitOps:</b> Git es la <b>fuente única de verdad</b> del estado deseado; un agente dentro del clúster (<b>Argo CD</b>, Flux) compara constantemente Git vs. realidad y corrige desviaciones (<i>drift</i>). Patrulla silenciosa que devuelve el sistema a lo aprobado.</li>
+      <li><b>Helm / Kustomize:</b> “plantillas” para generar manifiestos de Kubernetes parametrizados por entorno (evitas copiar/pegar YAML).</li>
+    </ul>
+    <div class="okbox"><b>Visión de conjunto:</b> Git guarda código <i>y</i> config de despliegue → CI construye el artefacto/imagen → el despliegue (manual, pipeline o GitOps) lo lleva al clúster → Kubernetes lo opera → la observabilidad (M6) te dice la verdad. Cada pieza tiene dueño y señal.</div>
+    <p class="src">Fuentes: <a href="https://developer.hashicorp.com/terraform/intro" target="_blank" rel="noopener">Terraform — Introduction</a> · <a href="https://argo-cd.readthedocs.io/en/stable/" target="_blank" rel="noopener">Argo CD Docs</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/conceptual-gitops-argocd" target="_blank" rel="noopener">Microsoft Learn — GitOps con Argo CD</a>.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>4. Mapa de integraciones habituales (qué hace cada tipo de herramienta)</h4>
+    <table>
+      <tr><th>Pieza</th><th>Ejemplos (no exhaustivo)</th><th>Problema que resuelve</th></tr>
+      <tr><td>Control de versiones</td><td>Git / GitHub / GitLab</td><td>Historial, ramas, revisión, disparadores</td></tr>
+      <tr><td>CI/CD</td><td>GitHub Actions, GitLab CI, Jenkins, Azure Pipelines</td><td>Automatizar build → test → despliegue</td></tr>
+      <tr><td>Contenedores</td><td>Docker + registro (GHCR/ECR/ACR)</td><td>Empaquetar app + entorno, reproducible</td></tr>
+      <tr><td>Orquestación</td><td>Kubernetes (EKS/AKS/GKE), ECS, Fargate</td><td>Operar, escalar y auto-reparar servicios</td></tr>
+      <tr><td>IaC</td><td>Terraform, Pulumi, CloudFormation, Bicep</td><td>Infraestructura versionada y repetible</td></tr>
+      <tr><td>GitOps / entrega progresiva</td><td>Argo CD, Flux, Flagger, Argo Rollouts</td><td>Estado deseado en Git; canary automatizado</td></tr>
+      <tr><td>Feature flags</td><td>LaunchDarkly, Flagsmith, GrowthBook (autoalojable)</td><td>Activar funciones sin redesplegar</td></tr>
+      <tr><td>Observabilidad</td><td>Prometheus, Grafana, ELK/Loki, OpenTelemetry</td><td>Métricas, logs, trazas y alertas (M6)</td></tr>
+      <tr><td>Secretos</td><td>Vault, AWS Secrets Manager, Azure Key Vault, Sealed Secrets</td><td>Credenciales fuera del código, rotables</td></tr>
+    </table>
+    <p style="font-size:13px;color:var(--mut)">Nota de honestidad: los nombres de productos cambian y cada organización elige según coste, nube y equipo. Lo que perdura es el <b>rol</b> de cada pieza — aprende roles, luego herramientas.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <div class="quiz" data-quiz>
+    <h4>🧠 Quiz M5</h4>
+    <div class="q">1. ¿Qué problema principal resuelve un contenedor?</div>
+    <button class="opt" data-ok="1">Que la app y su entorno viajen juntos y corran igual en todas partes</button>
+    <button class="opt" data-ok="0">Que el código se escriba solo</button>
+    <button class="opt" data-ok="0">Eliminar la necesidad de tests</button>
+    <div class="fb"></div>
+    <div class="q">2. En Kubernetes, <code>maxUnavailable: 0</code> con rolling update significa…</div>
+    <button class="opt" data-ok="0">Que el servicio puede caer a cero durante el cambio</button>
+    <button class="opt" data-ok="1">Que nunca baja de las réplicas deseadas disponibles durante la actualización</button>
+    <button class="opt" data-ok="0">Que no se puede desplegar nunca</button>
+    <div class="fb"></div>
+    <div class="q">3. La esencia de GitOps es…</div>
+    <button class="opt" data-ok="0">Subir capturas de pantalla del clúster a Git</button>
+    <button class="opt" data-ok="1">Git como fuente de verdad del estado deseado, con un agente que lo reconcilia con la realidad</button>
+    <button class="opt" data-ok="0">Desplegar a mano copiando YAML por chat</button>
+    <div class="fb"></div>
+  </div>
+</section>
+
+<!-- ================= M6 ================= -->
+<section class="module" id="m6">
+  <div class="modhead"><span class="lvl">M6 · Confiabilidad</span><h3>Observabilidad, SLOs y rollback: desplegar con red de seguridad real</h3>
+  <p>Desplegar sin observar es conducir con los ojos vendados. Este módulo te da los instrumentos.</p></div>
+
+  <article class="lesson" data-lesson>
+    <h4>1. Los tres pilares: métricas, logs y trazas</h4>
+    <div class="grid3">
+      <div class="card"><h5>📈 Métricas</h5><p>Números en el tiempo: peticiones/seg, % errores, latencia p95, CPU. Responden “¿cuánto y desde cuándo?”. Ej.: Prometheus + Grafana.</p></div>
+      <div class="card"><h5>📜 Logs</h5><p>Registro de eventos con detalle: qué petición falló y por qué. Responden “¿qué pasó exactamente?”. Deben ser estructurados (JSON) y sin secretos.</p></div>
+      <div class="card"><h5>🧭 Trazas (traces)</h5><p>El recorrido de una petición entre servicios. Responden “¿en qué servicio se perdió el tiempo/el error?”. Estándar abierto: OpenTelemetry.</p></div>
+    </div>
+    <p style="margin-top:12px"><b>Salud de Kubernetes:</b> probes de readiness/liveness (M5), eventos del clúster y <code>kubectl rollout status/history/undo</code> para gestionar el historial de despliegues y revertir con un comando ensayado.</p>
+    <p class="src">Fuentes: <a href="https://opentelemetry.io/docs/what-is-opentelemetry/" target="_blank" rel="noopener">OpenTelemetry — What is OpenTelemetry?</a> · <a href="https://kubernetes.io/docs/tasks/run-application/update-deployment-rolling/" target="_blank" rel="noopener">K8s — Rolling update (pause/resume/observe rollout)</a>.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>2. SLO, SLI y error budget: el lenguaje de la confiabilidad</h4>
+    <div class="def"><b>SLI</b> (indicador): ej. % de peticiones exitosas. <b>SLO</b> (objetivo): “99,9% de éxito en 30 días”. <b>Error budget</b> (presupuesto de error): el 0,1% restante = cuánto puedes fallar sin romper la promesa. Si lo agotas, frenas lanzamientos y reparas; si sobra, puedes arriesgar más.</div>
+    <ul>
+      <li><b>Alertas útiles:</b> pocas, accionables y ligadas al usuario (“errores 5xx por encima del SLO”), no “CPU al 80% un martes”. Cada alerta debe tener runbook: qué hacer en 2 min.</li>
+      <li><b>Dashboards de despliegue:</b> desde el minuto 1 tras desplegar: errores vNueva vs. vEstable, latencia, saturación. El canary sin esto es teatro.</li>
+      <li><b>Burn-rate alerts:</b> vigilan la velocidad a la que quemas el error budget para despertar a tiempo, no después del desastre. <span class="src">(Concepto de Google SRE: <a href="https://sre.google/workbook/alerting-on-slos/" target="_blank" rel="noopener">Alerting on SLOs — Google SRE Workbook</a>)</span></li>
+    </ul>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>3. Rollback bien hecho (y cuándo NO basta)</h4>
+    <ul>
+      <li><b>Ensáyalo en staging</b> y mide su tiempo real. Un rollback de 40 min no es tu plan; es tu deseo.</li>
+      <li><b>Rollback de código ≠ rollback de datos.</b> Con migraciones incompatibles, revertir el código puede romper la app. Por eso: cambios de esquema en fases (expand → migrate → contract) y backups verificados antes de migraciones.</li>
+      <li><b>Forward-fix vs. rollback:</b> a veces corregir hacia adelante (fix caliente) es más rápido que revertir si ya hay usuarios en la versión nueva con datos escritos.</li>
+      <li><b>Postmortem sin culpa:</b> cronología, impacto, causa raíz y acciones preventivas con dueño y fecha. El objetivo es aprender del sistema, no encontrar culpables. (<i>Blameless postmortem</i>, práctica de Google SRE.)</li>
+    </ul>
+    <p class="src">Fuentes: <a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener">Google SRE Book — Postmortem Culture</a> · <a href="https://martinfowler.com/bliki/BlueGreenDeployment.html" target="_blank" rel="noopener">Fowler — BlueGreenDeployment</a>.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>4. Seguridad mínima en la tubería (DevSecOps)</h4>
+    <ul>
+      <li><b>Escaneo de dependencias e imágenes</b> en CI (bloqueante ante vulnerabilidades críticas conocidas).</li>
+      <li><b>Firmado de artefactos</b> y procedencia (quién construyó qué desde qué commit); herramientas como Cosign/SLSA existen para esto — verifica el estándar vigente en su doc oficial antes de adoptarlo.</li>
+      <li><b>Mínimo privilegio:</b> el token del pipeline solo puede desplegar en su entorno; rotación de secretos; auditoría de aprobaciones.</li>
+      <li><b>SBOM</b> (lista de componentes del software) para responder “¿usamos la librería vulnerable X?” en minutos.</li>
+    </ul>
+    <p style="font-size:13px;color:var(--mut)">⚠️ Punto no verificado en detalle aquí: niveles concretos de SLSA y políticas de cada proveedor cambian con frecuencia; esta app te da el marco, no la certificación. Contrasta siempre con la documentación oficial vigente.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <div class="quiz" data-quiz>
+    <h4>🧠 Quiz M6</h4>
+    <div class="q">1. La diferencia SLO vs. SLI es…</div>
+    <button class="opt" data-ok="1">SLI mide; SLO es el objetivo comprometido sobre esa medida (y su resto es el error budget)</button>
+    <button class="opt" data-ok="0">Son dos nombres para la misma cosa</button>
+    <button class="opt" data-ok="0">El SLO lo decide marketing; el SLI, el azar</button>
+    <div class="fb"></div>
+    <div class="q">2. Una alerta profesional debe ser…</div>
+    <button class="opt" data-ok="0">Numerosa: mejor que sobre a que falte</button>
+    <button class="opt" data-ok="1">Accionable, ligada al impacto en usuarios y con runbook claro</button>
+    <button class="opt" data-ok="0">Silenciosa hasta el lunes</button>
+    <div class="fb"></div>
+    <div class="q">3. ¿Por qué un rollback puede no bastar tras un cambio de base de datos?</div>
+    <button class="opt" data-ok="0">Porque Git es lento</button>
+    <button class="opt" data-ok="1">Porque la versión anterior puede no entender el nuevo esquema/datos ya escritos</button>
+    <button class="opt" data-ok="0">Porque los rollbacks están prohibidos</button>
+    <div class="fb"></div>
+  </div>
+</section>
+
+<!-- ================= M7 ================= -->
+<section class="module" id="m7">
+  <div class="modhead"><span class="lvl">M7 · IA aplicada</span><h3>IA en el despliegue: alcances reales, límites y criterio senior</h3>
+  <p>La IA está entrando en CI/CD y operaciones. Un senior la usa con evidencia y guardrails — y sabe qué NO delegarle jamás.</p></div>
+
+  <article class="lesson" data-lesson>
+    <h4>1. Mapa honesto: dónde la IA sí aporta hoy en el ciclo de despliegue</h4>
+    <table>
+      <tr><th>Área</th><th>Qué hace (con revisión humana)</th><th>Estado / cautela</th></tr>
+      <tr><td>Análisis de canary automatizado</td><td>Compara métricas vNueva vs. vEstable y recomienda promover/abortar el despliegue.</td><td><span class="pill g">Maduro en nicho</span> (Flagger, Argo Rollouts + métricas). Aun así: umbrales definidos por humanos.</td></tr>
+      <tr><td>Detección de anomalías (AIOps)</td><td>Detecta patrones raros en métricas/logs antes de que salten los umbrales fijos.</td><td><span class="pill a">Útil, con falsos positivos</span>: valida contra tus SLOs; no sustituye alertas bien diseñadas.</td></tr>
+      <tr><td>Predicción de fallos de pipeline</td><td>Estima probabilidad de que un cambio rompa tests/despliegue según histórico.</td><td><span class="pill a">Emergente</span>: resultados dependen de datos propios; exige prueba local, no fe en el marketing.</td></tr>
+      <tr><td>Generación de pipelines e IaC</td><td>Copilots/LLM que proponen YAML de CI, manifiestos K8s o módulos Terraform.</td><td><span class="pill a">Productivo con revisión</span>: el código generado puede ser inseguro o erróneo; exige tests, <code>terraform plan</code> en PR y revisión senior.</td></tr>
+      <tr><td>Diagnóstico asistido</td><td>Resume logs, agrupa incidentes similares y sugiere hipótesis de causa raíz.</td><td><span class="pill b">Apoyo</span>: la causa raíz la confirma una persona con evidencia; la IA “sugiere”, no “certifica”.</td></tr>
+      <tr><td>Optimización de recursos/costes</td><td>Recomienda tamaños de réplicas/recursos según uso real.</td><td><span class="pill g">Maduro en nicho</span>: ahorros reales posibles; mide antes/después.</td></tr>
+    </table>
+    <p style="font-size:13px;color:var(--mut)">⚠️ <b>Declaración de verificación:</b> las capacidades concretas (porcentajes de precisión, “reduce incidentes un X%”) varían por proveedor y por organización; esta app <b>no</b> afirma cifras sin fuente local verificable. Exige siempre una prueba piloto con tus métricas (precisión/recall de alertas, tiempo de detección, MTTR) antes de adoptar.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>2. Riesgos y límites que un senior debe decir en voz alta</h4>
+    <div class="grid2">
+      <div class="card"><h5>🤖 Alucinaciones y código inseguro</h5><p>Un LLM puede inventar parámetros, paquetes inexistentes o comandos destructivos con total seguridad aparente. Todo artefacto generado pasa por: revisión humana, tests, escaneo y despliegue progresivo. Sin excepciones.</p></div>
+      <div class="card"><h5>🔐 Fuga de secretos y datos</h5><p>Nunca pegues secretos ni datos de producción en herramientas de IA externas sin garantía contractual de no-entrenamiento y residencia de datos. Prefiere copilot con controles empresariales.</p></div>
+      <div class="card"><h5>🧭 Automatización sin responsabilidad</h5><p>Si un sistema “autónomo” aprueba su propio despliegue sin límites (error budget, rollback, auditoría), el error escala a velocidad de máquina. La autonomía segura = <b>acotada + observable + reversible</b>.</p></div>
+      <div class="card"><h5>📉 Sesgo de datos históricos</h5><p>Modelos entrenados en tu pasado fallarán ante el primer incidente nuevo. Mantén reglas deterministas para lo crítico (p. ej. “si errores v2 &gt; v1 + umbral → abortar”) y usa IA como señal adicional.</p></div>
+    </div>
+    <div class="def"><b>Principio rector:</b> la IA propone y prioriza; los <b>guardrails deterministas</b> (SLOs, quality gates, canary con límites, rollback) deciden. Esa frase separa al senior del entusiasta.</div>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>3. Cómo evaluar y pilotar una herramienta de IA para despliegues (método reutilizable)</h4>
+    <ol style="color:#c7d4f2;padding-left:20px">
+      <li><b>Define el problema y la métrica:</b> p. ej. “tiempo medio de detección de un canary malo” o “% de pipelines fallidos predichos correctamente”.</li>
+      <li><b>Línea base:</b> mide el proceso actual 2–4 semanas sin IA.</li>
+      <li><b>Piloto acotado:</b> un servicio no crítico, con humano en el circuito y rollback claro.</li>
+      <li><b>Compara y decide:</b> falsos positivos/negativos, tiempo ahorrado, coste (licencias + revisión). Documenta la decisión.</li>
+      <li><b>Escala solo si:</b> seguridad aprobada (datos, secretos), umbrales y runbooks actualizados, y equipo formado.</li>
+    </ol>
+    <p class="src">Referencias de marco (no de productos): <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI Risk Management Framework</a> · <a href="https://sre.google/workbook/alerting-on-slos/" target="_blank" rel="noopener">Google SRE Workbook — Alerting on SLOs</a>.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <div class="quiz" data-quiz>
+    <h4>🧠 Quiz M7</h4>
+    <div class="q">1. El uso senior correcto de un LLM que genera un manifiesto de Kubernetes es…</div>
+    <button class="opt" data-ok="0">Aplicarlo directo a producción: es rápido</button>
+    <button class="opt" data-ok="1">Revisarlo, probarlo en staging y desplegar progresivamente; puede contener errores o riesgos</button>
+    <button class="opt" data-ok="0">Prohibir toda IA para siempre</button>
+    <div class="fb"></div>
+    <div class="q">2. ¿Qué equilibra la autonomía de un canary analysis con IA?</div>
+    <button class="opt" data-ok="1">Guardrails deterministas: umbrales sobre SLOs, límites de exposición y rollback automático/auditable</button>
+    <button class="opt" data-ok="0">Confiar ciegamente en el porcentaje del proveedor</button>
+    <button class="opt" data-ok="0">Quitar el monitoreo para reducir ruido</button>
+    <div class="fb"></div>
+    <div class="q">3. Antes de adoptar una IA de AIOps, lo profesional es…</div>
+    <button class="opt" data-ok="0">Creer la cifra del folleto</button>
+    <button class="opt" data-ok="0">Instalarla en todo producción el primer día</button>
+    <button class="opt" data-ok="1">Medir línea base, pilotar acotado con humano en el circuito y comparar con tus métricas</button>
+    <div class="fb"></div>
+  </div>
+</section>
+
+<!-- ================= M8 ================= -->
+<section class="module" id="m8">
+  <div class="modhead"><span class="lvl">M8 · Nivel senior</span><h3>Visión crítica end-to-end: el caso completo y tu checklist de producción</h3>
+  <p>Todo integrado: un incidente realista, las métricas que importan (DORA) y la lista que usarás el resto de tu carrera.</p></div>
+
+  <article class="lesson" data-lesson>
+    <h4>1. Caso práctico guiado: “el despliegue del viernes”</h4>
+    <p><b>Contexto:</b> una tienda online. Viernes 16:40 se despliega con Recreate una versión que cambia el formato de precios en la base de datos. A las 16:47 los errores 5xx suben; no hay dashboard de comparación (era deploy total), el rollback revierte el código pero la versión vieja no entiende los precios nuevos → la tienda sigue caída. <b>Diagnostica como senior:</b></p>
+    <div id="caseSteps"></div>
+    <div class="rec info" id="caseRec" style="margin-top:12px">👆 Marca cada decisión correcta en orden. Al completar las cuatro, verás el veredicto completo.</div>
+    <p style="margin-top:14px"><b>Solución que debieron aplicar:</b> canary 5% con comparación vNueva/vEstable minutos después del cambio; migración <i>expand-contract</i> en dos releases (primero código que tolera ambos formatos); rollback ensayado; despliegue fuera de pico. El error no fue “un programador descuidado”: fueron cuatro decisiones de sistema — cada una corregible sin culpar a nadie.</p>
+    <button class="donebtn" style="margin-top:8px">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>2. Medir la entrega: las cuatro métricas DORA</h4>
+    <p>El programa <b>DORA</b> (DevOps Research and Assessment, hoy en Google Cloud) identificó métricas que predicen capacidad de entrega. Úsalas como brújula, no como ranking de personas:</p>
+    <div class="grid2">
+      <div class="card"><h5>🚀 Frecuencia de despliegue</h5><p>¿Cada cuánto llega código a producción? (bajo → alto nivel de capacidad). Sin fechas concretas: esta app no afirma umbrales numéricos de “élite”; consúltalos en la guía oficial vigente.</p></div>
+      <div class="card"><h5>⏱ Tiempo de entrega del cambio (lead time)</h5><p>Del commit a producción funcionando. Reducirlo exige pipelines rápidos y aprobaciones ágiles.</p></div>
+      <div class="card"><h5>💥 Tasa de fallos del cambio</h5><p>% de despliegues que causan un incidente o degradación y requieren corrección/rollback.</p></div>
+      <div class="card"><h5>🛠️ Tiempo de restauración</h5><p>Cuánto tardas en recuperarte de un fallo. Aquí mandan: monitoreo útil + rollback ensayado.</p></div>
+    </div>
+    <p class="src">Fuente: <a href="https://dora.dev/guides/dora-metrics/" target="_blank" rel="noopener">DORA — Four key metrics</a> · Libro <i>Accelerate</i> (Forsgren, Humble, Kim) para el marco completo.</p>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>3. Checklist de producción (marca y memoriza)</h4>
+    <p style="color:var(--mut);font-size:13.5px">Marca cada ítem. Tu progreso aquí también se guarda en el navegador.</p>
+    <div id="checklist"></div>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <article class="lesson" data-lesson>
+    <h4>4. Tu siguiente paso en el trabajo real (30-60-90)</h4>
+    <div class="grid3">
+      <div class="card"><h5>🌱 Días 1–30</h5><ul><li>Dibuja tu flujo actual end-to-end y marca sus 3 puntos más frágiles.</li><li>Automatiza una cosa: tests en cada PR con gate bloqueante.</li><li>Ensaya un rollback en staging cronometrado.</li></ul></div>
+      <div class="card"><h5>🌿 Días 31–60</h5><ul><li>Pasa un servicio a canary con dashboard vNueva vs. vEstable.</li><li>Configura SLO + 1 alerta accionable con runbook.</li><li>Mueve una config manual a variables de entorno/secretos.</li></ul></div>
+      <div class="card"><h5>🌳 Días 61–90</h5><ul><li>IaC/GitOps en un entorno no crítico; revisa por PR.</li><li>Postmortem ejemplar del último incidente (sin culpa).</li><li>Mide DORA antes/después y preséntalo con datos.</li></ul></div>
+    </div>
+    <div class="okbox" style="margin-top:14px"><b>Ya tienes el mapa.</b> El resto es práctica deliberada: cada despliegue real es ahora un examen con rúbrica — ¿dónde está el riesgo, cómo lo limito, cómo lo observo y cómo vuelvo atrás? Eso, aplicado durante años, ES el perfil senior.</div>
+    <button class="donebtn">✓ Marcar lección completada</button>
+  </article>
+
+  <div class="quiz" data-quiz>
+    <h4>🧠 Quiz final — Nivel senior</h4>
+    <div class="q">1. Ante el incidente del caso, la corrección más “de sistema” (no de culpable) es…</div>
+    <button class="opt" data-ok="0">Prohibir desplegar los viernes para siempre</button>
+    <button class="opt" data-ok="1">Canary con monitoreo comparado + migración expand-contract + rollback ensayado</button>
+    <button class="opt" data-ok="0">Pedirle más cuidado al autor del cambio</button>
+    <div class="fb"></div>
+    <div class="q">2. ¿Qué combinación describe a un equipo de alto rendimiento en despliegues?</div>
+    <button class="opt" data-ok="1">Despliega seguido, con pocos fallos y recuperación rápida (mirar las 4 métricas DORA juntas)</button>
+    <button class="opt" data-ok="0">Despliega seguido aunque todo se rompa</button>
+    <button class="opt" data-ok="0">No despliega nunca: cero fallos, cero entregas</button>
+    <div class="fb"></div>
+    <div class="q">3. Tu pipeline pasa tests pero no tienes cómo revertir un cambio de esquema incompatible. Tu diagnóstico senior:</div>
+    <button class="opt" data-ok="0">Todo bien: los tests lo cubren</button>
+    <button class="opt" data-ok="0">Elimina los tests lentos y listo</button>
+    <button class="opt" data-ok="1">Falta la segunda red: compatibilidad de datos en fases y rollback de datos ensayado</button>
+    <div class="fb"></div>
+  </div>
+</section>
+
+<!-- ================= GLOSARIO + FUENTES ================= -->
+<section class="module" id="glosario">
+  <div class="modhead"><span class="lvl">Referencia</span><h3>Glosario completo</h3><p>Todos los términos del curso en un solo lugar. Usa el buscador de la barra lateral para filtrar.</p></div>
+  <article class="lesson"><div id="glossAll"></div></article>
+</section>
+
+<section class="module" id="fuentes">
+  <div class="modhead"><span class="lvl">Referencia</span><h3>Fuentes oficiales y declaración de verificación</h3>
+  <p>Cada concepto relevante cita su fuente en la propia lección. Aquí está el índice completo y el compromiso de honestidad de esta app.</p></div>
+  <article class="lesson">
+    <h4>📚 Fuentes consultadas (documentación oficial y referencias reconocidas)</h4>
+    <table>
+      <tr><th>Tema</th><th>Fuente</th></tr>
+      <tr><td>CI/CD: delivery vs. deployment</td><td><a href="https://docs.aws.amazon.com/whitepapers/latest/practicing-continuous-integration-continuous-delivery/welcome.html" target="_blank" rel="noopener">AWS Whitepaper: Practicing CI/CD on AWS</a></td></tr>
+      <tr><td>Workflows de CI</td><td><a href="https://docs.github.com/en/actions/about-github-actions/understanding-github-actions" target="_blank" rel="noopener">GitHub Actions — Understanding GitHub Actions</a></td></tr>
+      <tr><td>Kubernetes: Deployments, rolling updates, probes</td><td><a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" target="_blank" rel="noopener">kubernetes.io — Deployment</a> · <a href="https://kubernetes.io/docs/tasks/run-application/update-deployment-rolling/" target="_blank" rel="noopener">Update without downtime</a></td></tr>
+      <tr><td>Estrategias de despliegue</td><td><a href="https://cloud.google.com/architecture/deployment-strategies" target="_blank" rel="noopener">Google Cloud — Deployment strategies</a></td></tr>
+      <tr><td>IaC</td><td><a href="https://developer.hashicorp.com/terraform/intro" target="_blank" rel="noopener">HashiCorp Terraform — Introduction</a></td></tr>
+      <tr><td>GitOps</td><td><a href="https://argo-cd.readthedocs.io/en/stable/" target="_blank" rel="noopener">Argo CD Documentation</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/conceptual-gitops-argocd" target="_blank" rel="noopener">Microsoft Learn — GitOps con Argo CD</a></td></tr>
+      <tr><td>Configuración por entorno</td><td><a href="https://12factor.net/es/" target="_blank" rel="noopener">The Twelve-Factor App</a></td></tr>
+      <tr><td>SLOs, alertas, postmortems</td><td><a href="https://sre.google/workbook/alerting-on-slos/" target="_blank" rel="noopener">Google SRE Workbook</a> · <a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener">Google SRE Book</a></td></tr>
+      <tr><td>Métricas de entrega</td><td><a href="https://dora.dev/guides/dora-metrics/" target="_blank" rel="noopener">DORA — Four key metrics</a></td></tr>
+      <tr><td>Feature flags / Blue-Green</td><td><a href="https://martinfowler.com/bliki/FeatureFlag.html" target="_blank" rel="noopener">Martin Fowler — FeatureFlag</a> · <a href="https://martinfowler.com/bliki/BlueGreenDeployment.html" target="_blank" rel="noopener">BlueGreenDeployment</a></td></tr>
+      <tr><td>Versionado y control de versiones</td><td><a href="https://semver.org/lang/es/" target="_blank" rel="noopener">SemVer.org</a> · <a href="https://git-scm.com/doc" target="_blank" rel="noopener">git-scm.com</a></td></tr>
+      <tr><td>Gestión de riesgo de IA</td><td><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI RMF</a></td></tr>
+    </table>
+    <div class="warn"><b>⚠️ Declaración de verificación (importante):</b> esta app separa lo <b>verificado en documentación oficial</b> (conceptos, estrategias, comandos básicos citados) de lo <b>no verificado</b>: cifras de mercado, porcentajes de mejora atribuidos a herramientas de IA/AIOps, niveles concretos de marcos de seguridad cambiantes (p. ej. SLSA) y umbrales comerciales. Esos puntos están marcados explícitamente como “requiere validación local / consulta la doc vigente” en el M6 y el M7. Ningún comando, cifra ni cita de esta app debe tomarse como garantía para tu organización sin contrastarla con la fuente oficial enlazada.</div>
+    <p class="src">Nota: los ejemplos de YAML (GitHub Actions, Kubernetes) son <b>didácticos y simplificados</b>; en producción real debes adaptarlos a tu lenguaje, versiones y proveedor siguiendo la documentación oficial enlazada.</p>
+  </article>
+</section>
+
+<footer class="foot">
+  Deployment Engineering Senior · Tutor autocontenido (un solo HTML, sin dependencias) · Progreso guardado en <code>localStorage</code> de tu navegador · Hecho para aprender en serio: conceptos → práctica → criterio senior.
+</footer>
+</main>
+</div>
+
+<script>
+"use strict";
+/* ============ datos ============ */
+const MODS=[
+ {id:"m0",n:"0",t:"Orientación",s:"Tu mapa mental del despliegue"},
+ {id:"m1",n:"1",t:"Fundamentos",s:"Vocabulario exacto, desde cero"},
+ {id:"m2",n:"2",t:"CI — Integración Continua",s:"Detectar errores en minutos"},
+ {id:"m3",n:"3",t:"CD — Delivery vs Deployment",s:"Quién aprueba producción"},
+ {id:"m4",n:"4",t:"Estrategias de despliegue",s:"Canary, Blue-Green, Rolling…"},
+ {id:"m5",n:"5",t:"Plataforma",s:"Contenedores, K8s, IaC, GitOps"},
+ {id:"m6",n:"6",t:"Observabilidad y SLOs",s:"Ver la verdad y revertir bien"},
+ {id:"m7",n:"7",t:"IA aplicada al despliegue",s:"Alcances reales y límites"},
+ {id:"m8",n:"8",t:"Visión senior",s:"Caso completo + checklist"},
+ {id:"glosario",n:"§",t:"Glosario",s:"Todos los términos"},
+ {id:"fuentes",n:"¶",t:"Fuentes oficiales",s:"Verificación y citas"},
+];
+const GLOSS=[
+ ["Artefacto","Paquete inmutable construido desde el código (ejecutable, imagen…). El mismo pasa por todos los entornos."],
+ ["Blue-Green","Dos entornos completos; se intercambia el tráfico y el rollback es volver al anterior."],
+ ["Build","Construir el artefacto desde el código fuente."],
+ ["Canary","Despliegue gradual a un % pequeño de usuarios, comparando métricas antes de ampliar."],
+ ["CI / CD","Integración Continua (build+tests automáticos) / Entrega o Despliegue Continuos (llevar a producción)."],
+ ["Commit","Foto guardada de cambios en Git, con mensaje e historial."],
+ ["ConfigMaps / Secrets (K8s)","Configuración y credenciales separadas de la imagen de contenedor."],
+ ["Deployment (K8s)","Recurso que declara réplicas deseadas y aplica rolling updates."],
+ ["Despliegue (deployment)","Activar una versión en un entorno para usuarios reales, de forma controlada."],
+ ["Entorno","Sistema completo donde corre la app: dev, pruebas, staging, producción."],
+ ["Error budget","Fracción permitida de fallos dentro de un SLO; gobierna cuánto arriesgar."],
+ ["Feature flag","Interruptor (por usuario/%) que activa una funcionalidad sin redesplegar."],
+ ["GitOps","Git como fuente de verdad del estado deseado; un agente reconcilia con la realidad."],
+ ["Helm / Kustomize","Plantillas que generan manifiestos de Kubernetes parametrizados."],
+ ["IaC","Infraestructura definida en archivos versionados (ej. Terraform) en vez de manual."],
+ ["Imagen / contenedor","Imagen = paquete app+entorno; contenedor = imagen en ejecución."],
+ ["MTTR","Tiempo medio de restauración tras un fallo (métrica DORA)."],
+ ["Pod","Unidad mínima de ejecución en Kubernetes."],
+ ["Pipeline","Secuencia automatizada: build → tests → artefacto → despliegue."],
+ ["Postmortem","Análisis sin culpa tras un incidente: cronología, causa raíz, prevención."],
+ ["Probe","Sonda de salud en K8s: liveness (vivo) y readiness (listo para tráfico)."],
+ ["Promoción","Mover el mismo artefacto al siguiente entorno cambiando la config."],
+ ["Quality gate","Regla automática bloqueante (tests/escaneos) que detiene el avance si falla."],
+ ["Recreate","Apagar todo y levantar la nueva versión: hay downtime."],
+ ["Release","Versión identificable lista para usuarios, con notas de cambio."],
+ ["Rolling update","Reemplazo gradual de instancias viejas por nuevas, sin parada."],
+ ["Rollback","Volver a la versión anterior estable. Debe estar ensayado."],
+ ["Runbook","Guía corta y accionable para responder a una alerta/incidente."],
+ ["SBOM","Lista de componentes de software de un artefacto (para auditoría-vulnerabilidades)."],
+ ["Secretos","Credenciales fuera del código, en un gestor de secretos/variables de entorno."],
+ ["Shadow","Copia del tráfico real a la versión nueva sin que el usuario la vea; se comparan salidas."],
+ ["SLI / SLO","Indicador medido / objetivo comprometido (ej. 99,9% de éxito en 30 días)."],
+ ["SemVer","MAYOR.MENOR.PARCHE: ruptura incompatible / función compatible / corrección."],
+ ["Staging","Entorno réplica de producción para validar antes del lanzamiento."],
+ ["Test flaky","Test que pasa/falla sin cambios: suele indicar dependencia no controlada."],
+ ["Workflow (Actions)","Archivo YAML que define cuándo y cómo corre la automatización en GitHub."],
+];
+const CHECKS=[
+ "Tests automáticos bloqueantes en CI (unitarios + integración) verdes en el commit exacto que se despliega.",
+ "Mismo artefacto inmutable promovido dev → staging → producción (sin reconstruir al final).",
+ "Configuración y secretos por entorno vía variables/gestor de secretos; nada sensible en Git.",
+ "Estrategia gradual elegida (canary/rolling/blue-green) con compatibilidad de datos verificada (expand-contract si toca).",
+ "Dashboard listo desde el minuto 1: errores y latencia de la versión nueva vs. estable, ligado al SLO.",
+ "Rollback ensayado y cronometrado (código y, si aplica, datos), con responsable claro.",
+ "Alertas accionables con runbook; sin ruido que entrene a ignorarlas.",
+ "Escaneo de vulnerabilidades de dependencias/imagen en CI y SBOM disponible.",
+ "Trazabilidad: commit → artefacto → aprobador → entorno → resultado registrados.",
+ "Postmortem sin culpa de incidentes previos con acciones preventivas cerradas.",
+];
+const CASE=[
+ ["1 · Detectar temprano","Con canary 5% el % de errores 5xx de vNueva se dispararía frente a vEstable en minutos, antes de afectar a toda la tienda."],
+ ["2 · Contener","El análisis promovido/abortado (o un humano con el dashboard) detiene la promoción: solo sufre ~5% y se revierte el tráfico al instante."],
+ ["3 · Corregir la causa raíz","El problema era el cambio de esquema: primero código tolerante a ambos formatos (expand), migración de datos, y retirada del formato viejo en el release siguiente (contract)."],
+ ["4 · Aprender del sistema","Postmortem sin culpa: se añade gate de compatibilidad de migraciones, rollback de datos ensayado y regla de no-big-bang en pico de negocio."],
+];
+
+/* ============ estado y progreso (localStorage) ============ */
+const KEY="deployTutorSenior_v1";
+let state={done:{},checks:{},case:{}};
+try{ const raw=localStorage.getItem(KEY); if(raw) state=Object.assign(state,JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+const lessons=[...document.querySelectorAll("[data-lesson]")];
+lessons.forEach((el,i)=>{ el.dataset.idx=i; });
+function lessonKey(el){ return "L"+el.dataset.idx; }
+function refreshProgress(){
+  const total=lessons.length;
+  let n=0; lessons.forEach(el=>{ const d=!!state.done[lessonKey(el)]; if(d)n++;
+    const b=el.querySelector(".donebtn"); if(b){ b.classList.toggle("isdone",d); b.textContent=d?"✅ Completada — clic para desmarcar":"✓ Marcar lección completada"; }});
+  const pct=total?Math.round(n/total*100):0;
+  document.getElementById("ringPct").textContent=pct+"%";
+  const c=2*Math.PI*30, ring=document.getElementById("ringFg");
+  ring.setAttribute("stroke-dasharray",c); ring.setAttribute("stroke-dashoffset",c-(c*pct/100));
+  document.getElementById("ringSub").textContent=n+" de "+total+" lecciones completadas. Tu progreso se guarda automáticamente en este navegador (localStorage).";
+  document.getElementById("ringTxt").textContent= pct===100?"🎓 Ruta completa — nivel senior desbloqueado": pct>=60?"🔥 Vas muy bien: recta final senior": pct>=30?"🚀 Buen ritmo de despliegue (de tu aprendizaje)":"Tu ruta senior";
+  MODS.forEach(m=>{ const sec=document.getElementById(m.id); if(!sec)return;
+    const ls=sec.querySelectorAll("[data-lesson]"); let all=ls.length>0;
+    ls.forEach(el=>{ if(!state.done[lessonKey(el)]) all=false; });
+    const btn=document.querySelector('.navbtn[data-target="'+m.id+'"]'); if(btn) btn.classList.toggle("done",all); });
+}
+lessons.forEach(el=>{ const b=el.querySelector(".donebtn"); if(!b)return;
+  b.addEventListener("click",()=>{ const k=lessonKey(el); state.done[k]=!state.done[k]; save(); refreshProgress(); }); });
+
+/* ============ navegación ============ */
+const nav=document.getElementById("nav");
+nav.innerHTML=MODS.map(m=>'<button class="navbtn" data-target="'+m.id+'"><span class="n">'+m.n+'</span><span>'+m.t+'<small>'+m.s+'</small></span><span class="tick">✓</span></button>').join("")
+ +'<div class="navlab">Atajos</div>'
+ +'<button class="navbtn" data-target="m2"><span class="n">▶</span><span>Simulador de pipeline<small>M2 · CI/CD en acción</small></span></button>'
+ +'<button class="navbtn" data-target="m4"><span class="n">%</span><span>Simulador canary<small>M4 · tráfico v1/v2</small></span></button>';
+function go(id){
+  document.querySelectorAll(".module").forEach(s=>s.classList.toggle("on",s.id===id));
+  document.querySelectorAll(".navbtn[data-target]").forEach(b=>b.classList.toggle("on",b.dataset.target===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+nav.addEventListener("click",e=>{ const b=e.target.closest(".navbtn"); if(b) go(b.dataset.target); });
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  if(!confirm("¿Reiniciar todo tu progreso guardado?"))return;
+  state={done:{},checks:{},case:{}}; save(); refreshProgress(); renderChecks(); renderCase(); go("m0");
+});
+
+/* ============ glosario ============ */
+function glossHTML(list){
+  return list.map(([t,d])=>'<div class="term" data-term="'+(t+" "+d).toLowerCase()+'"><b>'+t+'</b><span>'+d+'</span></div>').join("");
+}
+document.getElementById("gloss").innerHTML=glossHTML(GLOSS.slice(0,12));
+document.getElementById("glossAll").innerHTML=glossHTML(GLOSS);
+document.getElementById("q").addEventListener("input",e=>{
+  const v=e.target.value.trim().toLowerCase();
+  document.querySelectorAll(".term").forEach(el=>{ el.classList.toggle("hidden", v && !el.dataset.term.includes(v)); });
+  if(v){ /* salta al glosario si se busca un término */ if(document.getElementById("glosario").classList.contains("on")===false && !e.target.dataset.jump){ go("glosario"); e.target.dataset.jump="1"; } }
+  else { delete e.target.dataset.jump; }
+});
+
+/* ============ quizzes ============ */
+document.querySelectorAll("[data-quiz]").forEach(box=>{
+  const groups=[]; let cur=[];
+  box.querySelectorAll(".opt").forEach(o=>{ cur.push(o); if(o.nextElementSibling==null||!o.nextElementSibling.classList.contains("opt"))groups.push(cur),cur=[]; });
+  groups.forEach(g=>{
+    const fb=g[g.length-1].parentNode.querySelectorAll(".fb");
+    g.forEach(o=>o.addEventListener("click",()=>{
+      const ok=o.dataset.ok==="1";
+      g.forEach(x=>{ x.disabled=true; if(x.dataset.ok==="1")x.classList.add("right"); });
+      if(!ok)o.classList.add("wrong");
+      const idx=[...box.querySelectorAll(".opt")].indexOf(o);
+      const fbs=box.querySelectorAll(".fb"); let answered=0; g.forEach(x=>{if(x.disabled)answered++;});
+      const qnum=[...box.querySelectorAll(".q")].indexOf(g[0].closest("div")?box.querySelectorAll(".q")[0]:null);
+      // feedback: el .fb siguiente al último botón del grupo
+      let fbEl=g[g.length-1].nextElementSibling;
+      while(fbEl && !fbEl.classList.contains("fb")) fbEl=fbEl.nextElementSibling;
+      if(fbEl){ fbEl.className="fb show "+(ok?"good":"bad");
+        fbEl.textContent= ok? "✅ Correcto. Buen criterio: así piensa un senior." : "💡 No exactamente. La opción marcada en verde es la correcta: reléela, conecta con la lección y sube el nivel del equipo, no solo del comando."; }
+    }));
+  });
+});
+const qCount=document.querySelectorAll("[data-quiz] .opt").length;
+document.getElementById("statQuiz").textContent=Math.round(qCount/3);
+document.getElementById("statLessons").textContent=lessons.length;
+
+/* ============ pipeline hero + simulador ============ */
+const PSTEPS=["Commit","CI · build+tests","Artefacto","Staging","Despliegue","Observación"];
+function pipeHTML(el,ids){
+  el.innerHTML=PSTEPS.map((s,i)=>'<span class="pstep" data-i="'+i+'"><i></i>'+s+'</span>'+(i<PSTEPS.length-1?'<span class="parr">→</span>':"")).join("");
+  return [...el.querySelectorAll(".pstep")];
+}
+pipeHTML(document.getElementById("heroPipe"));
+const simSteps=pipeHTML(document.getElementById("simPipe"));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+document.getElementById("runPipe").addEventListener("click",async()=>{
+  const scen=document.getElementById("scen").value;
+  const strat=document.getElementById("stratSim").value;
+  const autoRb=document.getElementById("autoRb").checked;
+  const log=document.getElementById("simLog"), rec=document.getElementById("simRec");
+  simSteps.forEach(s=>s.className="pstep");
+  log.innerHTML=""; rec.className="rec info"; rec.textContent="⏳ Ejecutando… observa en qué etapa se detecta el problema.";
+  const line=(t,c)=>{ log.innerHTML+= (c?'<span class="'+c+'">'+t+"</span>":t)+"\n"; log.scrollTop=log.scrollHeight; };
+  const failAt={test:1,build:1,staging:3,prod:5}[scen] ?? -1;
+  line("› Disparado por push a main · estrategia: "+strat+(autoRb?" · rollback automático: SÍ":" · rollback automático: NO"));
+  for(let i=0;i<PSTEPS.length;i++){
+    simSteps[i].classList.add("run"); await wait(650);
+    if(i===failAt){
+      simSteps[i].classList.remove("run"); simSteps[i].classList.add("bad");
+      if(scen==="test") line("✗ FAIL en CI: 2 tests unitarios rotos → quality gate bloquea. Ni se crea artefacto. Coste: minutos.","r");
+      if(scen==="build") line("✗ FAIL en build: error de compilación. Se detiene aquí; producción intacta.","r");
+      if(scen==="staging") line("✗ FAIL en staging: variable de entorno distinta a producción. Lo atrapa staging, no el usuario.","r");
+      if(scen==="prod"){
+        line("⚠ En producción, la versión nueva dispara errores 5xx…","y");
+        if(strat==="canary") line("🎛 Canary al 5%: solo el 5% ve el fallo. v1 estable sigue sirviendo al 95%.","y");
+        if(strat==="recreate") line("💥 Recreate: el 100% de los usuarios recibe la versión rota durante la parada/cambio.","r");
+        if(strat==="rolling") line("🎚 Rolling: parte del tráfico ya está en v2 rota; hay que revertir el rollout cuanto antes.","y");
+        if(strat==="bluegreen") line("🔵 Blue-Green: el corte aún no se hizo del todo / se puede devolver el tráfico a blue al instante.","y");
+        await wait(800);
+        if(autoRb){ line("↩ Rollback automático ejecutado: el tráfico vuelve a la versión estable. Incidente contenido.","g");
+          rec.className="rec ok"; rec.textContent="✅ Contenido por el rollback automático. Lección senior: el daño quedó limitado a la fracción expuesta (canary/blue-green) y el tiempo de recuperación fue de minutos. Documenta el postmortem enseguida.";
+        } else { line("⛔ Sin rollback automático: se requiere intervención humana urgente. El daño crece con el tiempo.","r");
+          rec.className="rec warn2"; rec.textContent="⚠️ Sin red automática, cada minuto cuenta. Configura rollback automático con umbrales sobre SLOs y ensáyalo: delegar esto a “alguien que esté despierto” no es un plan.";
+        }
+      } else {
+        rec.className="rec ok"; rec.textContent="✅ Detectado ANTES de producción: el coste es mínimo y la experiencia de usuario, intacta. Por eso CI + staging bien hechos son la mejor inversión en confiabilidad.";
+      }
+      return;
+    }
+    simSteps[i].classList.remove("run"); simSteps[i].classList.add("ok");
+    line("✓ "+PSTEPS[i]+" OK");
+  }
+  line("🚀 Despliegue completado y observado sin anomalías. Versión promovida al 100%.","g");
+  rec.className="rec ok"; rec.textContent="✅ Camino feliz completo. Nota senior: incluso aquí, el trabajo no termina al llegar al 100% — queda el monitoreo continuo y, si aparece algo, el rollback ensayado.";
+});
+
+/* ============ simulador canary ============ */
+const can=document.getElementById("canary"), canErr=document.getElementById("canErr");
+function updCanary(){
+  const v=+can.value, err=+canErr.value;
+  document.getElementById("canVal").textContent=v+"%";
+  document.getElementById("barV2").style.width=v+"%";
+  document.getElementById("barV1").style.width=(100-v)+"%";
+  document.getElementById("pctV2").textContent=v+"%";
+  document.getElementById("pctV1").textContent=(100-v)+"%";
+  const rec=document.getElementById("canRec");
+  if(v===0){ rec.className="rec info"; rec.textContent="ℹ️ 0%: aún no expones a nadie. Seguro, pero tampoco aprendes nada de producción."; }
+  else if(v<=5){ rec.className="rec ok"; rec.textContent= err>=8? "⚠️ Primera exposición (ideal para empezar), PERO con +8% de errores supuestos en v2 la señal debería abortar el canary en minutos: revisa v2 vs. v1 y haz rollback si la diferencia es significativa." : "✅ Paso de arranque clásico (1–5%): exposición mínima con datos reales. Si v2 empata a v1 en errores/latencia, el siguiente paso podría ser 25%."; }
+  else if(v<100){ rec.className="rec info"; rec.textContent= err>=8? "⛔ Con esa tasa de error extra, NO deberías estar subiendo el %: aborta y revierte. Subir la exposición con errores crecientes multiplica el daño." : "🎚 Zona intermedia (25–50%): apropiada tras un 5% estable. Vigila que la brecha v2−v1 no crezca; ante duda, detén la promoción (el despliegue puede pausarse)."; }
+  else { rec.className="rec warn2"; rec.textContent="🏁 100%: canary completado (si las métricas fueron sanas). Recién aquí retiras v1… y dejas el rollback posible un tiempo por si surge algo tardío."; }
+}
+can.addEventListener("input",updCanary); canErr.addEventListener("change",updCanary); updCanary();
+
+/* ============ caso senior (M8) ============ */
+function renderCase(){
+  const box=document.getElementById("caseSteps"); if(!box)return;
+  box.innerHTML=CASE.map(([t,d],i)=>
+   '<label class="checkrow'+(state.case[i]?" done":"")+'"><input type="checkbox" data-case="'+i+'" '+(state.case[i]?"checked":"")+'><span><b>'+t+'.</b> '+d+'</span></label>').join("");
+  box.querySelectorAll("[data-case]").forEach(c=>c.addEventListener("change",()=>{
+    state.case[c.dataset.case]=c.checked; save(); renderCase();
+    const all=CASE.every((_,i)=>state.case[i]);
+    const rec=document.getElementById("caseRec");
+    if(all){ rec.className="rec ok"; rec.textContent="🎓 Diagnóstico completo: detectaste que el fallo no fue “un error de código” sino de sistema (estrategia + datos + monitoreo + momento). Esa es exactamente la mirada que separa a un senior: ver el flujo entero y fortalecer cada eslabón débil."; }
+    else { rec.className="rec info"; rec.textContent="👆 Diagnóstico en curso… marca las 4 decisiones correctas en orden para ver el veredicto."; }
+  }));
+}
+renderCase();
+
+/* ============ checklist (M8) ============ */
+function renderChecks(){
+  const box=document.getElementById("checklist"); if(!box)return;
+  box.innerHTML=CHECKS.map((t,i)=>
+   '<label class="checkrow'+(state.checks[i]?" done":"")+'"><input type="checkbox" data-check="'+i+'" '+(state.checks[i]?"checked":"")+'><span>'+t+'</span></label>').join("");
+  box.querySelectorAll("[data-check]").forEach(c=>c.addEventListener("change",()=>{
+    state.checks[c.dataset.check]=c.checked; save(); renderChecks();
+  }));
+}
+renderChecks();
+
+/* ============ arranque ============ */
+go("m0");
+refreshProgress();
+</script>
+</body>
+</html>
